@@ -1,0 +1,124 @@
+/* Le panneau à côté du plateau : Ishi, les camps, la revue. */
+.cote {
+  background: var(--papier);
+  border-radius: 14px;
+  padding: clamp(16px, 2vw, 26px);
+  display: grid;
+  gap: 14px;
+}
+#titre {
+  font-size: clamp(26px, 3vw, 36px);
+}
+#sous {
+  color: var(--doux);
+  margin-top: -8px;
+}
+#sous:empty {
+  display: none;
+}
+.ishi {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.ishi svg {
+  width: 68px;
+  overflow: visible;
+}
+.ishi svg > circle {
+  stroke: light-dark(transparent, #8d7a72);
+  stroke-width: 1.5;
+}
+.ishi p {
+  background: var(--creux);
+  border-radius: 4px 14px 14px 14px;
+  padding: 12px 14px;
+  min-height: 62px;
+  white-space: pre-line;
+}
+.ishi svg .yeux {
+  transform-origin: 40px 36px;
+  animation: cligne 5s infinite;
+}
+.ishi svg.content .bouche {
+  d: path("M29 51q11 13 22 0");
+}
+.ishi svg.oups .bouche {
+  d: path("M34 57q6 -6 12 0");
+}
+.ishi svg.pense .pup {
+  transform: translate(3px, -4px);
+}
+@keyframes cligne {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+#infos {
+  display: grid;
+  gap: 14px;
+}
+#infos:empty {
+  display: none;
+}
+.camps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.camps div {
+  background: var(--creux);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.camps b {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.camps .trait {
+  box-shadow: inset 0 0 0 2px var(--encre);
+}
+.camps span {
+  font-size: 14px;
+  color: var(--doux);
+}
+.courbe {
+  width: 100%;
+  height: 130px;
+  background: var(--creux);
+  border-radius: 10px;
+  touch-action: none;
+  cursor: pointer;
+}
+.erreurs {
+  display: grid;
+  gap: 6px;
+}
+.erreurs button {
+  text-align: left;
+  font-weight: 400;
+}
+textarea {
+  width: 100%;
+  font:
+    13px/1.4 ui-monospace,
+    monospace;
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+  background: var(--creux);
+  color: var(--encre);
+  padding: 8px;
+}
+@media (max-width: 760px) {
+  .cote {
+    padding: 16px;
+  }
+}

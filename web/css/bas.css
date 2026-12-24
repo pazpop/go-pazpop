@@ -1,0 +1,164 @@
+/* Le bas de page : parcours des leçons, lexique, séries de problèmes, réglages de la partie. */
+#bas {
+  background: var(--papier);
+  padding: clamp(24px, 4vw, 48px) max(3vw, 16px);
+}
+#bas > * {
+  max-width: 1192px;
+  margin-inline: auto;
+}
+#bas h2 {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+#bas h2:not(:first-child) {
+  margin-top: 34px;
+}
+#bas p.n {
+  color: var(--doux);
+  margin-bottom: 14px;
+  padding-right: max(0px, calc(100% - 68ch));
+}
+.parcours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2px 24px;
+  padding: 0;
+  list-style: none;
+}
+.parcours button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--trait);
+  color: inherit;
+  font:
+    16px Zen,
+    system-ui,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.parcours i {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--doux);
+  font:
+    700 13px/24px Zen,
+    system-ui,
+    sans-serif;
+  text-align: center;
+}
+.parcours .fait i {
+  background: #1b1512;
+  border-color: #1b1512;
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--doux);
+}
+.parcours [aria-current] {
+  font-weight: 900;
+}
+.parcours [aria-current] i {
+  border-color: var(--non);
+  color: var(--non);
+}
+.parcours .fait[aria-current] i {
+  color: #fff;
+}
+.serie {
+  margin-bottom: 22px;
+}
+.serie h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.serie h3 span {
+  color: var(--doux);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.pierres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 4px;
+}
+.pierres button {
+  aspect-ratio: 1;
+  max-height: 48px;
+  justify-self: center;
+  width: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--trait);
+  background: none;
+  color: inherit;
+  font:
+    700 14px Zen,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.pierres .fait {
+  background: #1b1512;
+  color: #fff;
+  border-color: var(--doux);
+}
+.pierres .rate {
+  border-color: var(--non);
+  color: var(--non);
+}
+.pierres [aria-current] {
+  box-shadow: 0 0 0 3px var(--non);
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px 28px;
+  margin: 0;
+}
+dt {
+  font-weight: 900;
+}
+dd {
+  margin: 0;
+  color: var(--doux);
+}
+#bas a {
+  color: var(--non);
+}
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.champs label {
+  display: grid;
+  gap: 4px;
+  color: var(--doux);
+  font-size: 14px;
+}
+.champs select {
+  width: 100%;
+  background: var(--papier);
+  padding-inline: 10px;
+}
+.reviser {
+  margin-bottom: 24px;
+}
+.commencer {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .pierres {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+}
