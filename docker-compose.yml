@@ -1,0 +1,8 @@
+services:
+  deux-yeux:
+    build: .
+    image: deux-yeux
+    container_name: deux-yeux
+    ports:
+      - "8080:80"
+    restart: unless-stopped

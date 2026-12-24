@@ -1,0 +1,9 @@
+# Archive du jeu pour itch.io (outils/archive_itch.py)
+dist/
+
+# Essais
+test-results/
+__pycache__/
+
+# État d'un chantier en cours
+PLAN.md
