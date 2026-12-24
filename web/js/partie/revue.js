@@ -19,10 +19,11 @@ let coupVu = null; // numéro du coup affiché, null pour la position finale
 export function revoit() {
   nouvelleVue();
   const { partie } = ecran;
+  const { n, niv, coul, hand, coups } = partie;
   coupVu = null;
   const juges = Object.keys(partie.ana).map(Number);
   const erreurs = juges
-    .filter((k) => partie.ana[k].d > PERTE_A_REVOIR && partie.ana[k].m !== partie.coups[k])
+    .filter((k) => partie.ana[k].d > PERTE_A_REVOIR && partie.ana[k].m !== coups[k])
     .sort((a, b) => partie.ana[b].d - partie.ana[a].d)
     .slice(0, 3);
   if (erreurs.length) dit("Revoir ses erreurs, c'est là qu'on progresse le plus. Voici les coups à revoir.");
@@ -30,7 +31,6 @@ export function revoit() {
   else dit("Partie terminée. Active mes conseils pour avoir une revue la prochaine fois.", "content");
 
   remplisInfos();
-  const { n, niv, coul, hand, coups } = partie;
   const deplace = (pas) => va((coupVu ?? coups.length) + pas);
   actions([
     ["Nouvelle partie", () => nouvellePartie({ n, niv, coul, hand }), { fort: true }],
