@@ -1,4 +1,4 @@
-outils
-README.md
-*.zip
-.git
+# Seul ce que le Dockerfile copie est envoyé.
+*
+!nginx.conf
+!web

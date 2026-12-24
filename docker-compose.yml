@@ -4,5 +4,9 @@ services:
     image: deux-yeux
     container_name: deux-yeux
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:8080" # ce PC seulement, voir README.md pour le Wi-Fi
     restart: unless-stopped
+    read_only: true
+    tmpfs: /tmp # les fichiers temporaires de nginx
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
