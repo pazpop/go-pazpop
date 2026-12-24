@@ -1,8 +1,7 @@
 # Archive du jeu pour itch.io (outils/archive_itch.py)
 dist/
 
-# Essais
-test-results/
+# Python
 __pycache__/
 
 # État d'un chantier en cours
