@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { NIVEAUX } from "../web/js/partie/modele.js";
 import { coupIA } from "../web/js/moteur/ia.js";
 import { lis } from "./aide.js";
 
@@ -15,4 +16,12 @@ test("l'IA capture quand la partie en dépend", () => {
 test("l'IA passe quand le joueur passe et que tout est réglé", () => {
   const pierres = lis("..X.XO.O.".repeat(9));
   assert.equal(coupIA({ ...question, n: 9, pierres, trait: 1, dernierPasse: true }), -1);
+});
+
+test("au premier niveau aussi, l'IA passe quand le joueur passe et que tout est réglé", () => {
+  const pierres = lis("..X.XO.O.".repeat(9));
+  const { sims, erreur } = NIVEAUX[0];
+  for (let k = 0; k < 20; k++) {
+    assert.equal(coupIA({ ...question, n: 9, pierres, trait: 2, sims, erreur, dernierPasse: true }), -1);
+  }
 });

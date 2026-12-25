@@ -7,6 +7,7 @@ import { estReglee, indecis } from "./fin.js";
 
 // En dessous, une recherche est trop courte pour juger si la partie est finie.
 const SIMS_POUR_JUGER = 60;
+const SIMS_APRES_PASSE = 400; // l'adversaire propose de finir : même un petit niveau y regarde de près
 
 /* question : celle de `cherche`, plus `erreur` (part de coups joués au hasard, de 0 à 1) et `dernierPasse`
    (l'adversaire vient de passer). Renvoie l'indice du coup, -1 pour passer. */
@@ -20,10 +21,15 @@ export function coupIA(question) {
   return coup;
 }
 
-function partieFinie({ n, pierres, komi, trait, dernierPasse }, { own, sims }) {
+function partieFinie(question, recherche) {
+  const { n, pierres, komi, trait, dernierPasse } = question;
+  const aRefaire = dernierPasse && question.sims < SIMS_APRES_PASSE;
+  const { own, sims } = aRefaire ? cherche({ ...question, sims: SIMS_APRES_PASSE }) : recherche;
   if (sims <= SIMS_POUR_JUGER) return false;
   if (estReglee(pierres, own)) return true;
-  if (!dernierPasse || indecis(own).length >= 4) return false;
+  const disputes = indecis(own).length;
+  if (!dernierPasse || disputes >= 4) return false;
+  if (!disputes) return true;
   // L'adversaire passe et presque tout est réglé : on passe aussi, si on gagne.
   const morts = pierres.map((c, i) => c && (c === NOIR ? own[i] < -0.4 : own[i] > 0.4));
   const { noir, blanc } = compte(n, pierres, morts);
