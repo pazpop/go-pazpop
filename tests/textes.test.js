@@ -6,6 +6,7 @@ import { REGLES, STRATEGIES } from "../web/js/donnees/regles.js";
 import { NIVEAUX } from "../web/js/partie/modele.js";
 import { SERIES } from "../web/js/donnees/problemes.js";
 import { TEXTES } from "../web/js/i18n.js";
+import { ACCUEIL } from "../web/js/textes/accueil.js";
 import { COMMUN } from "../web/js/textes/commun.js";
 import { EXERCICES } from "../web/js/textes/exercices.js";
 import { PARTIE } from "../web/js/textes/partie.js";
@@ -22,7 +23,7 @@ function verifie(nom, texte) {
 
 test("chaque texte de l'interface existe dans les deux langues", () => {
   for (const [cle, texte] of Object.entries(TEXTES)) verifie(cle, texte);
-  const cles = [COMMUN, EXERCICES, PARTIE].flatMap(Object.keys);
+  const cles = [ACCUEIL, COMMUN, EXERCICES, PARTIE].flatMap(Object.keys);
   assert.equal(new Set(cles).size, cles.length, "une clé est écrite dans deux fichiers");
 });
 

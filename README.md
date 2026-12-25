@@ -4,11 +4,11 @@
 
 ▶ **Jouer / Play: https://pazpop.itch.io/two-eyes**
 
-Jeu web en français et en anglais : 14 leçons interactives avec une première mini-partie dès la quatrième, 142
-problèmes avec révision espacée, tournés quand ils reviennent, où chaque erreur se déroule jusqu'au bout, et des
-parties contre une IA (9 × 9, 13 × 13, 19 × 19, six niveaux) avec conseils, fin de partie guidée, revue des erreurs,
-et ces erreurs à rejouer plus tard. Une page de règles animées, écrite pour un enfant de 5 ans, donne aussi les
-stratégies de base.
+Jeu web en français et en anglais. L'accueil fait capturer une première pierre tout de suite. Ensuite : 14 leçons
+interactives avec une première mini-partie dès la quatrième, 142 problèmes avec révision espacée, tournés quand ils
+reviennent, où chaque erreur se déroule jusqu'au bout, et des parties contre une IA (9 × 9, 13 × 13, 19 × 19, six
+niveaux) avec conseils, fin de partie guidée, revue des erreurs, et ces erreurs à rejouer plus tard. Une page de
+règles animées, écrite pour un enfant de 5 ans, donne aussi les stratégies de base.
 
 Pile : JavaScript sans dépendance, servi par nginx dans Docker. Tout est calculé dans le navigateur.
 
@@ -43,7 +43,7 @@ docker run --rm --init --shm-size 512m -v "$PWD/web:/web:ro" -v "$PWD/press:/pre
 | `web/js/moteur/` | Règles, IA (Monte-Carlo), solveurs de capture et de vie ou mort, suite d'une erreur, adversaire de la mini-partie |
 | `web/js/partie/` | Partie contre l'IA : modèle, tour de jeu, comptage, revue |
 | `web/js/donnees/` | Leçons et règles (écrites à la main), problèmes (générés) |
-| `web/js/*.js` | Écrans des leçons, des problèmes et des règles, plateau, panneau, son, sauvegarde |
+| `web/js/*.js` | Écrans de l'accueil, des leçons, des problèmes et des règles, plateau, panneau, son, sauvegarde |
 | `web/js/i18n.js`, `web/js/textes/` | Langue du jeu et textes de l'interface |
 | `web/css/` | Apparence |
 | `outils/` | Archive itch.io, générateur de problèmes, images du kit de presse |

@@ -1,11 +1,12 @@
 /* La langue du jeu. Les textes de l'interface sont dans textes/ ; ceux d'une leçon, à côté de son plateau.
    Partout, un texte est écrit { fr, en }. */
 import { garde, sauvegarde } from "./sauvegarde.js";
+import { ACCUEIL } from "./textes/accueil.js";
 import { COMMUN } from "./textes/commun.js";
 import { EXERCICES } from "./textes/exercices.js";
 import { PARTIE } from "./textes/partie.js";
 
-export const TEXTES = { ...COMMUN, ...EXERCICES, ...PARTIE };
+export const TEXTES = { ...ACCUEIL, ...COMMUN, ...EXERCICES, ...PARTIE };
 
 // La langue choisie, sinon celle du navigateur : le français, ou l'anglais pour toutes les autres.
 export function langue() {

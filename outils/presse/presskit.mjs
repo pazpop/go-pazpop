@@ -36,7 +36,7 @@ async function ouvre(options = {}, memoire = null) {
   const contexte = await navigateur.newContext({ viewport: TAILLE, locale: "en-US", colorScheme: "light", ...options });
   if (memoire) await contexte.addInitScript((m) => (localStorage["deux-yeux"] ??= m), JSON.stringify(memoire));
   const page = await contexte.newPage();
-  await page.goto(`http://localhost:${PORT}/`);
+  await page.goto(`http://localhost:${PORT}/#lecons`);
   return { contexte, page };
 }
 
@@ -87,6 +87,13 @@ async function montrePourquoi(page) {
 }
 
 async function captures() {
+  {
+    const { contexte, page } = await ouvre();
+    await page.click(".logo");
+    await page.waitForTimeout(700);
+    await photo(page, "screenshot-home");
+    await contexte.close();
+  }
   {
     const { contexte, page } = await ouvre({}, LECON_ECHELLE);
     await joueEchelle(page, ECHELLE.slice(0, 5), 900);

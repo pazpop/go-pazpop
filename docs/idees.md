@@ -48,5 +48,8 @@ Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur exp
   puis les yeux, puis le territoire ; alterner parties, problèmes et revue.
 - Duolingo, [Chess](https://blog.duolingo.com/chess-course) : apprendre en faisant (75 % de problèmes), de courtes parties
   mêlées aux leçons.
+- [Punchev](https://punchev.com/blog/game-onboarding-ux-best-practices) et
+  [Apple](https://developer.apple.com/videos/play/wwdc2017/811), sur la première minute d'un jeu : une décision à la fois,
+  une petite victoire avant les explications. L'accueil du jeu en vient.
 
 Ce sont des conseils d'enseignants et des avis d'utilisateurs : aucune étude comparative n'a été trouvée.

@@ -18,7 +18,11 @@ export function vueRegles() {
     <h2>${t("strategies")}</h2><p class="n">${t("strategiesIntro")}</p>
     <div class="fiches">${STRATEGIES.map(fiche).join("")}</div>
     <p class="n"><a href="#lecons">${t("versLecons")}</a></p>`;
+  animeFiches([...REGLES, ...STRATEGIES], vue);
+}
 
+// Anime les fiches affichées dans #bas, dans l'ordre de `contenus`.
+export function animeFiches(contenus, vue) {
   veille?.disconnect();
   veille = new IntersectionObserver(
     (vues) => {
@@ -31,10 +35,10 @@ export function vueRegles() {
     { threshold: 0.8 },
   );
   const fiches = [...$("bas").querySelectorAll(".fiche")];
-  [...REGLES, ...STRATEGIES].forEach((contenu, i) => anime(fiches[i], images(contenu), vue));
+  contenus.forEach((contenu, i) => anime(fiches[i], images(contenu), vue));
 }
 
-function fiche(contenu, i) {
+export function fiche(contenu, i) {
   const nom = traduit(contenu.nom);
   const bouton = contenu.coups ? `<button class="b">${t("rejouerSchema")}</button>` : "";
   return `<article class="fiche"><div class="schema" role="img" aria-label="${t("schemaDe", nom)}"></div>

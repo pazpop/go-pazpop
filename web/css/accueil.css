@@ -1,0 +1,145 @@
+/* La page d'accueil : le haut, sur la laque, puis le Go en images, les faits et le chemin. */
+.accueil main {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: min(calc(100dvh - 60px), 760px);
+}
+.accueil #goban {
+  width: min(100%, calc(100dvh - 200px), 560px);
+}
+.accueil .cote {
+  order: -1;
+  background: none;
+  color: #fff;
+  padding: 0;
+  gap: 20px;
+}
+.accueil #titre {
+  font-size: clamp(38px, 5.4vw, 68px);
+}
+.accueil #sous {
+  color: #ffe9d6;
+  font-size: clamp(17px, 1.6vw, 21px);
+  margin: 0;
+}
+.accueil #infos {
+  color: #ffe9d6;
+}
+.accueil .ishi {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+.accueil .ishi svg {
+  width: 96px;
+}
+.accueil .ishi p {
+  background: var(--papier);
+  color: var(--encre);
+  font-size: 17px;
+  min-height: 104px; /* trois lignes : le bouton ne bouge pas quand le message change */
+}
+.accueil #actions button {
+  min-height: 56px;
+  padding: 10px 24px;
+  font-size: 18px;
+  border-color: #fff;
+  color: #fff;
+}
+.accueil #actions .fort {
+  background: #ffd98a;
+  border-color: #ffd98a;
+  color: #1b1210;
+  box-shadow: 0 5px 0 #b07f2c;
+}
+.accueil #actions .fort:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b07f2c;
+}
+.fiches.trois {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.trois .fiche {
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.trois .schema {
+  width: min(100%, 260px);
+  margin: auto;
+}
+.faits,
+.chemin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px 32px;
+  padding: 0;
+  list-style: none;
+}
+.faits b {
+  display: block;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--non);
+}
+.faits sup {
+  font-size: 0.55em;
+  line-height: 0;
+}
+.chemin {
+  gap: 16px;
+}
+#bas .chemin a {
+  display: block;
+  height: 100%;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--creux);
+  color: var(--encre);
+  text-decoration: none;
+}
+#bas .chemin a:hover {
+  box-shadow: inset 0 0 0 2px var(--non);
+}
+.chemin b {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+}
+.chemin b::after {
+  content: " ›";
+  color: var(--non);
+}
+@media (max-width: 760px) {
+  /* Titre, plateau, puis Ishi et les boutons. */
+  .accueil main {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 14px;
+    padding: 14px 16px 24px;
+  }
+  .accueil .cote {
+    display: contents;
+  }
+  .accueil main > *,
+  .accueil .cote > * {
+    order: 1;
+    color: #fff;
+  }
+  .accueil #titre,
+  .accueil #sous {
+    order: 0;
+  }
+  .accueil #goban {
+    width: min(100%, 36dvh);
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+  .accueil .ishi {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .accueil .ishi svg {
+    width: 64px;
+  }
+  .accueil #actions button {
+    width: 100%;
+  }
+}
