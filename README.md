@@ -62,7 +62,7 @@ d'une leçon à côté de son plateau, dans `web/js/donnees/lecons.js`.
 docker run --rm -v "$PWD:/app:ro" -w /app node:24-alpine node --test "tests/*.test.js"
 ```
 
-Nouvelle série de problèmes, numéro 42 (2 minutes environ, remplace l'ancienne) :
+Refaire tous les problèmes (2 minutes environ, remplace les anciens ; 42 est le numéro du tirage au sort) :
 
 ```bash
 docker run --rm -v "$PWD:/app" -w /app node:24-alpine node outils/genere-problemes.js 42
@@ -81,9 +81,9 @@ Score chinois (pierres et territoire), komi 6,5 (0,5 avec pierres d'avance), sui
 
 ## Feuille de route
 
-- Publier sur itch.io.
+- Rendre publique la page itch.io.
 - Faire essayer le jeu par un vrai débutant.
-- Choisir parmi les idées tirées des jeux similaires : `docs/idees.md`.
+- Ensuite, les idées de `docs/idees.md`.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # Idées tirées des projets similaires
 
-Recherche du 25 décembre 2026. Rien n'est décidé : une idée retenue part en fiche, une idée faite sort de ce fichier.
+Recherche du 25 décembre 2026. Rien n'est décidé. Une idée faite sort de ce fichier.
 
 ## Où se place le jeu
 
@@ -12,13 +12,26 @@ Recherche du 25 décembre 2026. Rien n'est décidé : une idée retenue part en 
 | [Web KaTrain](https://github.com/Sir-Teo/web-katrain) (MIT) | Analyse KataGo dans le navigateur, hors ligne | Outil d'étude, pas d'initiation |
 | [Tsumego Dojo](https://github.com/Tomsyd22/tsumego-dojo) (MIT) | Problèmes tournés ou retournés, course contre la montre | Problèmes seulement, à fournir soi-même |
 | [Go + KataNet](https://pazoff.itch.io/go) (itch.io) | Tutoriel, IA forte, revue des erreurs | Le niveau le plus faible annoncé est déjà de 6 kyu |
+| [Frank GO](https://github.com/akitaonrails/frank_go) (MIT) | Fait par un débutant : score en points, petits exercices répétés (échelle, « qui gagne ? ») | À installer sur l'ordinateur |
 
 Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur expliquée et chaque solution prouvée.
+
+## À choisir
+
+- **Parler en points, pas en pourcentages** : « ce coup coûte environ 8 points » au lieu de « 15 % de chances ». L'auteur
+  de Frank GO, débutant lui-même, juge que [le pourcentage ne lui dit rien](https://akitaonrails.com/en/2026/07/06/frank-go-playing-go-with-ai/).
+  À mesurer d'abord : notre IA estime-t-elle assez bien les points ?
+- **Garde-fou au comptage** : prévenir avant de marquer mort un groupe sûrement vivant.
+  [OGS l'a ajouté](https://forums.online-go.com/t/stone-removal-and-scoring-updates/52055) en 2024.
+- **Exercice « Qui gagne ? »** : une position finie, le joueur désigne le vainqueur. C'est l'étape qui manque entre la
+  leçon sur les points et la vraie fin de partie.
+- **Échelles à volonté** : des positions créées sur place et vérifiées par le solveur de capture.
 
 ## Plus tard
 
 - **IA plus forte et plus humaine** avec un petit réseau KataGo (de 2 à 4 Mo pour les plus légers). Notre IA suffit à un
-  débutant sur 9 × 9 ; le gain vient ensuite, sur 13 × 13 et 19 × 19. Coût : une grosse dépendance et une CSP élargie.
+  débutant sur 9 × 9 ; le gain vient ensuite, sur 13 × 13 et 19 × 19. Coût : une grosse dépendance et une CSP élargie ;
+  [katago-web](https://github.com/JuneKim0712/katago-web) (MIT) demande aussi des en-têtes de serveur particuliers.
 - **Installation hors ligne** (PWA) : utile sur téléphone, sans effet dans le cadre d'itch.io.
 - **Course contre la montre** sur les problèmes faciles.
 
