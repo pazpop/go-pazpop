@@ -12,7 +12,7 @@ travailleur.onmessage = ({ data: { id, reponse } }) => {
 };
 travailleur.onerror = () => dit(t("calculEchoue"), "oups");
 
-// fonction : "cherche" ou "coupIA", voir moteur/recherche.js et moteur/ia.js.
+// fonction : "cherche", "coupIA" ou "groupesMorts", voir moteur/recherche.js, ia.js et morts.js.
 export function calcule(fonction, question) {
   return new Promise((repond) => {
     const id = ++dernierId;

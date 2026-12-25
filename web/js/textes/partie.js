@@ -76,6 +76,24 @@ export const PARTIE = {
     fr: "L'IA passe : elle pense que tout est réglé. Si tu es d'accord, passe aussi et on compte.",
     en: "The AI passes: it thinks everything is settled. If you agree, pass too and we will count.",
   },
+  toutEstRegle: {
+    fr: (iaPasse) =>
+      iaPasse
+        ? "L'IA passe, et je suis d'accord : à mon avis, chaque point a déjà son maître. Passe aussi, et on compte."
+        : "À mon avis, la partie est finie : chaque point a déjà son maître, jouer encore ne rapporte plus rien. Tu peux passer. «\u00a0Qui domine\u00a0?\u00a0» montre le partage.",
+    en: (iaPasse) =>
+      iaPasse
+        ? "The AI passes, and I agree: I think every point already has an owner. Pass too, and we will count."
+        : "I think the game is over: every point already has an owner, and playing on gains nothing. You can pass. “Who controls what?” shows who owns what.",
+  },
+  encoreDispute: {
+    fr: "L'IA passe, mais tout n'est pas joué : les endroits marqués peuvent encore changer de camp. Regarde-les avant de passer.",
+    en: "The AI passes, but it is not over: the marked spots can still change sides. Look at them before you pass.",
+  },
+  passeTropTot: {
+    fr: "L'IA passe, mais je trouve cela trop tôt : beaucoup de points ne sont encore à personne. Continue !",
+    en: "The AI passes, but I think it is too early: many points still belong to no one. Keep playing!",
+  },
   atari: {
     fr: (n) => `Atari ! ${n > 1 ? `${n} de tes pierres n'ont` : "Une de tes pierres n'a"} plus qu'une liberté.`,
     en: (n) => `Atari! ${n > 1 ? `${n} of your stones have` : "One of your stones has"} only one liberty left.`,
@@ -150,6 +168,36 @@ Your winning chances: about ${chances}.`,
   marqueMorts: {
     fr: "J'ai pâli les pierres que je crois mortes. Touche une chaîne pour me corriger, puis valide.",
     en: "I faded the stones I believe are dead. Tap a chain to correct me, then confirm.",
+  },
+  aucunMort: {
+    fr: "Je ne vois aucune pierre morte. Si tu en vois une, touche-la, puis valide.",
+    en: "I see no dead stones. If you see one, tap it, then confirm.",
+  },
+  pourquoiMortes: { fr: "Pourquoi sont-elles mortes ?", en: "Why are they dead?" },
+  groupeMort: {
+    fr: ({ numero, total, lui, ou, raison }) => `Groupe ${numero} sur ${total}, ${lui} en ${ou}. ${raison}`,
+    en: ({ numero, total, lui, ou, raison }) => `Group ${numero} of ${total}, ${lui} at ${ou}. ${raison}`,
+  },
+  mortAtari: {
+    fr: "Il ne reste qu'une liberté, et aucun coup ne peut le sauver. On le retire sans avoir à le capturer.",
+    en: "Only one liberty is left, and no move can save it. It is removed without having to be captured.",
+  },
+  mortPrise: {
+    fr: ({ lui, autre }) =>
+      `Même si ${lui} jouait en premier, ${autre} pourrait le capturer. On le retire donc tout de suite.`,
+    en: ({ lui, autre }) => `Even if ${lui} played first, ${autre} could capture it. So it is removed right away.`,
+  },
+  mortYeux: {
+    fr: ({ lui }) =>
+      `Même en jouant en premier, ${lui} n'a pas la place de faire deux yeux ici. Sans deux yeux, le groupe finit capturé.`,
+    en: ({ lui }) =>
+      `Even playing first, ${lui} has no room to make two eyes here. Without two eyes, the group ends up captured.`,
+  },
+  mortEstimee: {
+    fr: ({ lui }) =>
+      `Là, je l'estime sans pouvoir le prouver. Un doute ? Reprends la partie, et vois si ${lui} peut faire deux yeux ou s'échapper.`,
+    en: ({ lui }) =>
+      `Here I am estimating, I cannot prove it. Not sure? Resume the game, and see if ${lui} can make two eyes or escape.`,
   },
   validerScore: { fr: "Valider le score", en: "Confirm the score" },
   reprendrePartie: { fr: "Reprendre la partie", en: "Resume the game" },

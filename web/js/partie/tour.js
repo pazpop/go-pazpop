@@ -9,9 +9,11 @@ import { ecran, gardePartie, montrePartie, panneauCamps, question } from "./affi
 import { nomPoint, pourquoiPas } from "../coordonnees.js";
 import { calcule } from "../calcul.js";
 import { clac } from "../son.js";
-import { ROUGE, zoneVisible } from "../dessin.js";
+import { ROUGE, VERT, zoneVisible } from "../dessin.js";
 import { compteLesPoints, marqueLesMorts } from "./comptage.js";
 import { explique } from "../moteur/explique.js";
+import { estReglee, indecis, memePartage } from "../moteur/fin.js";
+import { adverse } from "../moteur/plateau.js";
 import { basPartie } from "./reglages.js";
 import { revoit } from "./revue.js";
 import { sauvegarde } from "../sauvegarde.js";
@@ -19,10 +21,13 @@ import { sauvegarde } from "../sauvegarde.js";
 const SIMS_AVIS = 3000; // pour juger chaque coup du joueur
 const PERTE_A_SIGNALER = 0.15; // chances de gagner perdues
 const ZONES_A_VOIR = 5; // en dessous, « Qui domine ? » semble vide : on le dit
+const MAX_DISPUTES = 12; // au-delà, montrer les points disputés n'aiderait plus
 const TAILLE_MAX_AVIS = 13; // au-delà, les avis seraient trop lents et trop peu sûrs
 
 let iaReflechit = false;
 let montreZones = false;
+let demandes = 0; // réponses demandées par un bouton : un conseil de fin plus tardif ne doit pas les effacer
+let passerConseille = false; // plus rien à gagner : le bouton « Passer » est mis en avant
 let avisAvant = null; // la position jugée avant le coup du joueur : { coup: numéro, recherche: promesse }
 
 /* ---------- entrer dans une partie ---------- */
@@ -63,9 +68,9 @@ function affiche() {
   montrePartie({ marques: ecran.marques, zones: ecran.zones, clic: joueCoup });
   entete(t("partieContreIA"), t("reglagesPartie", { n: partie.n, niveau: partie.niv + 1, komi: nombre(partie.komi) }));
   actions([
-    [t("conseil"), conseille, { fort: true, off: iaReflechit }],
+    [t("conseil"), conseille, { fort: !passerConseille, off: iaReflechit }],
     [t("annuler"), annule, { off: !peutAnnuler(partie) }],
-    [t("boutonPasser"), () => joueCoup(-1), { off: iaReflechit }],
+    [t("boutonPasser"), () => joueCoup(-1), { fort: passerConseille, off: iaReflechit }],
     [t("quiDomine"), basculeZones, { on: montreZones }],
     [t("abandonner"), demandeAbandon, { off: !partie.coups.length }],
   ]);
@@ -75,14 +80,44 @@ function affiche() {
 /* ---------- le joueur ---------- */
 
 // Au joueur : l'IA étudie déjà la position, pour pouvoir juger son coup.
-function tourJoueur(vue) {
+// guide : Ishi peut parler de la fin de partie, il n'a rien de plus pressé à dire.
+function tourJoueur(vue, guide = true) {
   const { partie } = ecran;
+  passerConseille = false;
   affiche();
   avisAvant = null;
   if (sauvegarde.coach && partie.n <= TAILLE_MAX_AVIS) {
     avisAvant = { coup: partie.coups.length, recherche: calcule("cherche", question(SIMS_AVIS, 4000)) };
+    if (guide) guideFin(vue, avisAvant.recherche);
   }
   if (montreZones) calculeZones(vue);
+}
+
+// Dit quand plus rien ne se gagne. Si l'IA vient de passer trop tôt, montre ce qui se dispute encore.
+async function guideFin(vue, recherche) {
+  const { partie } = ecran;
+  const depart = position(partie);
+  const avant = demandes;
+  const change = () => !estActuelle(vue) || depart !== position(ecran.partie) || avant !== demandes;
+  const iaPasse = partie.coups.at(-1) === -1;
+  const { own } = await recherche;
+  if (change()) return;
+  if (estReglee(depart.pierres, own)) {
+    // Un groupe peut n'être sûr que si le joueur le défend : on vérifie aussi ce qui se passe s'il passe.
+    const sIlPasse = { ...question(SIMS_AVIS, 4000), trait: adverse(partie.coul), ko: -1, dernier: -1, interdits: [] };
+    const ensuite = await calcule("cherche", sIlPasse);
+    if (change() || !estReglee(depart.pierres, ensuite.own) || !memePartage(own, ensuite.own)) return;
+    passerConseille = true;
+    dit(t("toutEstRegle", iaPasse), "content");
+    affiche();
+    return;
+  }
+  const disputes = indecis(own);
+  if (!iaPasse || !disputes.length) return;
+  if (disputes.length > MAX_DISPUTES) return dit(t("passeTropTot"));
+  ecran.marques = Object.fromEntries(disputes.map((i) => [i, depart.pierres[i] ? { anneau: true } : { c: VERT }]));
+  dit(t("encoreDispute"));
+  affiche();
 }
 
 async function joueCoup(i) {
@@ -164,22 +199,25 @@ async function tourIA(vue, avis = null) {
   if (coup >= 0) clac(position(partie).prises[trait] > prises[trait]);
   gardePartie();
   if (deuxPasses(partie)) return compteLesPoints();
-  commente(coup, avis);
-  tourJoueur(vue);
+  const guide = commente(coup, avis);
+  tourJoueur(vue, guide);
 }
 
+// Renvoie faux si le message est pressé et doit rester affiché.
 function commente(coup, avis) {
   const { partie } = ecran;
   if (avis) {
     const pierre = position(partie).pierres[avis.coup];
     ecran.marques = { [avis.coup]: pierre ? { anneau: true } : { l: "!", c: ROUGE } };
   }
-  if (coup < 0) return dit(t("iaPasse"));
-  if (avis) return dit(avis.texte, "oups");
   const menacees = pierresEnAtari();
-  if (menacees) return dit(t("atari", menacees), "oups");
+  if (coup >= 0 && (avis || menacees)) {
+    dit(avis?.texte ?? t("atari", menacees), "oups");
+    return false;
+  }
   const bon = partie.coups.length > 4 && partie.ana[partie.coups.length - 2]?.d < 0.03;
-  dit(t(bon ? "bonCoup" : "aToi"));
+  dit(t(coup < 0 ? "iaPasse" : bon ? "bonCoup" : "aToi"));
+  return true;
 }
 
 function pierresEnAtari() {
@@ -191,6 +229,7 @@ function pierresEnAtari() {
 /* ---------- les boutons ---------- */
 
 async function conseille() {
+  demandes++;
   const vue = vueActuelle();
   const { partie } = ecran;
   const { pierres, ko, trait } = position(partie);
@@ -210,6 +249,7 @@ async function conseille() {
 }
 
 function basculeZones() {
+  demandes++;
   montreZones = !montreZones;
   ecran.zones = null;
   if (montreZones) {

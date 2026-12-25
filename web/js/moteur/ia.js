@@ -3,6 +3,7 @@
 import { NOIR, Plateau } from "./plateau.js";
 import { cherche } from "./recherche.js";
 import { compte } from "./score.js";
+import { estReglee, indecis } from "./fin.js";
 
 // En dessous, une recherche est trop courte pour juger si la partie est finie.
 const SIMS_POUR_JUGER = 60;
@@ -21,9 +22,8 @@ export function coupIA(question) {
 
 function partieFinie({ n, pierres, komi, trait, dernierPasse }, { own, sims }) {
   if (sims <= SIMS_POUR_JUGER) return false;
-  const posees = pierres.filter(Boolean).length;
-  if (posees > n * n * 0.35 && own.every((v) => Math.abs(v) > 0.8)) return true;
-  if (!dernierPasse || own.filter((v) => Math.abs(v) < 0.6).length >= 4) return false;
+  if (estReglee(pierres, own)) return true;
+  if (!dernierPasse || indecis(own).length >= 4) return false;
   // L'adversaire passe et presque tout est réglé : on passe aussi, si on gagne.
   const morts = pierres.map((c, i) => c && (c === NOIR ? own[i] < -0.4 : own[i] > 0.4));
   const { noir, blanc } = compte(n, pierres, morts);
