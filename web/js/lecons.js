@@ -6,11 +6,10 @@ import { attends, estActuelle, nouvelleVue, vueActuelle } from "./vue.js";
 import { garde, sauvegarde } from "./sauvegarde.js";
 import { montre, verrouille } from "./goban.js";
 import { clac } from "./son.js";
+import { VERT } from "./dessin.js";
 import { exercice } from "./exercice.js";
 import { t, traduit } from "./i18n.js";
 import { pourquoiPas } from "./coordonnees.js";
-
-const VERT = "#1d6b45";
 
 export function vueLecon(numero = sauvegarde.vue[0], numeroEtape = sauvegarde.vue[1]) {
   const li = Math.min(numero, LECONS.length - 1);

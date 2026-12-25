@@ -7,6 +7,7 @@ export const cote = (n) => (n - 1) * PAS + MARGE * 2;
 
 const ENCRE = "#17120f";
 const ROUGE = "#a3221c";
+export const VERT = "#1d6b45";
 const LIGNES = "#3b2410";
 
 const DEGRADES = `<defs>
@@ -83,7 +84,7 @@ function point({ pierres, morts, zones, dernier, marques }, i, x, y) {
   let svg = "";
   if (couleur) svg += pierre(x, y, couleur, morts?.[i]);
   if (zones) svg += zone(x, y, zones[i], morts?.[i] ? 0 : couleur);
-  if (i === dernier && couleur) {
+  if (i === dernier && couleur && !marques[i]?.l) {
     const trait = couleur === 1 ? "#fff" : ENCRE;
     svg += `<circle cx="${x}" cy="${y}" r="7.5" fill="none" stroke="${trait}" stroke-width="2.6"/>`;
   }

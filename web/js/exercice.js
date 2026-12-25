@@ -1,14 +1,18 @@
 /* Un exercice vérifié par le solveur, pour les leçons et les problèmes. Le joueur a toujours Noir.
    mode : prend (capturer la chaîne visée), sauve, vit (faire deux yeux), tue (les empêcher) */
-import { BLANC, NOIR, Plateau } from "./moteur/plateau.js";
+import { BLANC, NOIR, VIDE, Plateau } from "./moteur/plateau.js";
 import { Capture } from "./moteur/capture.js";
+import { meilleureFuite, suite } from "./moteur/suite.js";
 import { VieMort, zoneDe } from "./moteur/viemort.js";
 import { attends, estActuelle, nouvelleVue } from "./vue.js";
 import { actions, dit } from "./panneau.js";
 import { clac } from "./son.js";
 import { montre } from "./goban.js";
+import { VERT } from "./dessin.js";
 import { pourquoiPas } from "./coordonnees.js";
 import { t } from "./i18n.js";
+
+const CONCLUSIONS = { capture: "suiteCapture", yeux: "suiteYeux", echappe: "suiteEchappe" };
 
 /* cible : indice d'une pierre de la chaîne visée ; prof : profondeur de lecture (voir moteur/capture.js)
    reussi(premier) : appelé à la réussite, `premier` si c'est sans erreur ni indice ; rate() : à chaque erreur */
@@ -112,6 +116,7 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
     const actuel = memeEssai();
     await attends(700);
     if (!actuel()) return;
+    const depart = b.clone();
     if (reponse > 0) {
       b.joue(reponse, BLANC);
       dernier = b.indice(reponse);
@@ -120,8 +125,38 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
     }
     actions([
       [t("reessayer"), commence, { fort: true }],
+      // Une chaîne déjà capturée sous ses yeux n'a pas besoin d'explication.
+      b.cases[visee] ? [t("montrePourquoi"), () => montrePourquoi(depart)] : null,
       [t("indice"), indice],
     ]);
+  }
+
+  // Rejoue la suite de l'erreur jusqu'au bout, coups numérotés. `depart` : le plateau juste après l'erreur.
+  async function montrePourquoi(depart) {
+    essai++;
+    const actuel = memeEssai();
+    const lecture = prof - (mode === "prend" && !depart.enAtari(visee) ? 1 : 0);
+    const { coups, fin } = suite(mode, depart, visee, lecture, vieMort);
+    b = depart.clone();
+    const numeros = {};
+    dit(t("jeDeroule"), "pense");
+    affiche();
+    for (const [k, { p, couleur }] of coups.entries()) {
+      await attends(800);
+      if (!actuel()) return;
+      const prises = b.joue(p, couleur);
+      dernier = b.indice(p);
+      numeros[dernier] = { l: k + 1 };
+      for (const i of Object.keys(numeros)) if (!b.cases[b.point(Number(i))]) delete numeros[i];
+      clac(prises > 0);
+      affiche(numeros);
+    }
+    if (!fin) return;
+    let verts = [];
+    if (fin === "echappe") verts = b.libertes(visee);
+    if (fin === "yeux") verts = vieMort.zone.filter((p) => b.cases[p] === VIDE);
+    affiche({ ...numeros, ...Object.fromEntries(verts.map((p) => [b.indice(p), { c: VERT }])) });
+    dit(t(CONCLUSIONS[fin], verts.length));
   }
 
   // La chaîne blanche est perdue, mais fuit vers le point qui lui donne le plus de libertés.
@@ -129,18 +164,7 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
     const actuel = memeEssai();
     await attends(450);
     if (!actuel()) return;
-    let fuite = 0;
-    let max = -1;
-    for (const p of b.libertes(visee)) {
-      if (!b.legal(p, BLANC)) continue;
-      const apres = b.clone();
-      apres.joue(p, BLANC);
-      const libertes = apres.libertes(p).length;
-      if (libertes > max) {
-        max = libertes;
-        fuite = p;
-      }
-    }
+    const fuite = meilleureFuite(b, b.libertes(visee), BLANC);
     if (fuite) {
       b.joue(fuite, BLANC);
       dernier = b.indice(fuite);

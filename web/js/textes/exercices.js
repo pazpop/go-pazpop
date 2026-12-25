@@ -27,6 +27,21 @@ export const EXERCICES = {
   blancADeuxYeux: { fr: "Blanc a déjà deux yeux assurés.", en: "White is already sure of two eyes." },
   blancResiste: { fr: "Oui, continue. Blanc résiste.", en: "Yes, keep going. White is fighting back." },
 
+  montrePourquoi: { fr: "Montre-moi pourquoi", en: "Show me why" },
+  jeDeroule: { fr: "Regarde la suite, coup par coup.", en: "Watch what happens next, move by move." },
+  suiteCapture: {
+    fr: "Voilà : même si Noir résiste, Blanc capture les pierres marquées.",
+    en: "There it is: even if Black fights back, White captures the marked stones.",
+  },
+  suiteYeux: {
+    fr: "Blanc a ses deux yeux. Noir n'a pas le droit de jouer dedans : le groupe ne peut plus être pris.",
+    en: "White has two eyes. Black is not allowed to play inside them: the group can no longer be captured.",
+  },
+  suiteEchappe: {
+    fr: (n) => `La chaîne blanche respire encore : ${n} libertés, en vert. Ton coup ne suffit pas à la prendre.`,
+    en: (n) => `The white chain can still breathe: ${n} liberties, in green. Your move is not enough to capture it.`,
+  },
+
   /* ---------- leçons ---------- */
   positionLecon: {
     fr: ({ lecon, lecons, etape, etapes }) => `Leçon ${lecon} sur ${lecons}, étape ${etape} sur ${etapes}`,

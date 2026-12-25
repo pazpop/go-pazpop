@@ -16,8 +16,7 @@ function verifie(nom, texte) {
   assert.deepEqual(Object.keys(texte), ["fr", "en"], nom);
   assert.equal(forme(texte.fr), forme(texte.en), nom);
   assert.ok(texte.fr.length && texte.en.length, `${nom} : vide`);
-  if (nom !== "autreLangue")
-    assert.doesNotMatch(String(texte.en), /[àâçéèêëîïôûùœ]/i, `${nom} : reste du français`);
+  if (nom !== "autreLangue") assert.doesNotMatch(String(texte.en), /[àâçéèêëîïôûùœ]/i, `${nom} : reste du français`);
 }
 
 test("chaque texte de l'interface existe dans les deux langues", () => {
