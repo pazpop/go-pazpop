@@ -9,7 +9,7 @@ import { nombre, pourcent, t } from "../i18n.js";
 import { nouvellePartie } from "./tour.js";
 import { nouvelleVue } from "../vue.js";
 import { rejoue } from "./rejoue.js";
-import { sgf } from "./modele.js";
+import { NIVEAUX, sgf } from "./modele.js";
 
 // Cadre de la courbe, dans les unités de son viewBox (300 × 120).
 const COURBE = { x: 10, y: 10, largeur: 280, hauteur: 100 };
@@ -20,16 +20,9 @@ export function revoit() {
   nouvelleVue();
   const { partie } = ecran;
   const { n, niv, coul, hand, coups } = partie;
-  coupVu = null;
   const juges = Object.keys(partie.ana).map(Number);
   const erreurs = coupsARevoir(partie);
   const jouables = erreursARejouer(partie);
-  if (erreurs.length) dit(t("revueErreurs"));
-  else if (juges.length) dit(t("revueSansErreur"), "content");
-  else dit(t("revueSansAvis"), "content");
-
-  // Sur un coup jugé, le plateau montre la position juste avant : on annonce le coup dont on parle.
-  const numeroVu = () => (coupVu < coups.length && partie.ana[coupVu] ? coupVu + 1 : coupVu);
   remplisInfos();
   const deplace = (pas) => va((coupVu ?? coups.length) + pas);
   actions([
@@ -40,20 +33,27 @@ export function revoit() {
     [t("coupPrecedent"), () => deplace(-1)],
     [t("coupSuivant"), () => deplace(1)],
   ]);
-  affiche();
+  va(coups.length);
 
+  // Montre le plateau juste avant le coup k, et ce coup ; après le dernier, la position finale et le bilan.
   function va(k) {
-    coupVu = Math.max(0, Math.min(coups.length, k));
-    affiche(commente());
+    coupVu = k < coups.length ? Math.max(0, k) : null;
+    if (coupVu === null) bilan();
+    affiche(coupVu === null ? {} : commente());
+  }
+
+  function bilan() {
+    const { ecart } = partie.resultat; // absent après un abandon
+    const gagne = coul === 1 ? ecart > 0 : ecart < 0;
+    if (erreurs.length) dit(t("revueErreurs"));
+    else if (juges.length) dit(t("revueSansErreur", gagne && niv + 1 < NIVEAUX.length), "content");
+    else dit(t("revueSansAvis"), "content");
   }
 
   function affiche(marques) {
     const finale = coupVu === null;
-    entete(texteResultat(partie), finale ? "" : t("coupSur", { coup: numeroVu(), total: coups.length }));
-    montrePartie(
-      { marques: marques ?? {}, morts: finale ? partie.morts : null },
-      partie.positions[coupVu ?? coups.length],
-    );
+    entete(texteResultat(partie), finale ? "" : t("coupSur", { coup: coupVu + 1, total: coups.length }));
+    montrePartie({ marques, morts: finale ? partie.morts : null }, partie.positions[coupVu ?? coups.length]);
     if ($("courbe")) $("courbe").innerHTML = courbe(juges, erreurs);
   }
 
@@ -96,10 +96,14 @@ function texteResultat({ resultat, coul }) {
 function commente() {
   const { partie } = ecran;
   const avis = partie.ana[coupVu];
-  if (!avis) return {};
   const { n, coups, positions, coul } = partie;
   const joue = coups[coupVu];
   const marques = {};
+  if (!avis) {
+    if (joue >= 0) marques[joue] = {};
+    dit(t("coupDe", { joueur: positions[coupVu].trait === coul, coup: nomPoint(joue, n) }));
+    return marques;
+  }
   if (joue >= 0) marques[joue] = { l: "?", c: ROUGE };
   if (avis.m >= 0) marques[avis.m] = { l: "A", c: VERT };
   if (avis.m === joue) dit(t("premierChoix", nomPoint(joue, n)), "content");

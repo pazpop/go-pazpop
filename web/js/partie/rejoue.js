@@ -14,7 +14,7 @@ import { explique } from "../moteur/explique.js";
 import { Plateau } from "../moteur/plateau.js";
 import { montre } from "../goban.js";
 
-const SIMS = 3000; // comme pour juger un coup pendant la partie
+const SIMS = 9000; // plus que pendant la partie : le verdict sur un coup limite changerait d'un essai à l'autre
 
 // erreurs : voir erreurs.js ; retour : le bouton qui quitte, { texte, action }
 export function rejoue(erreurs, retour, numero = 0) {

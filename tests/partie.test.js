@@ -28,13 +28,19 @@ test("le premier coup de l'IA ne s'annule pas", () => {
   assert.ok(m.peutAnnuler(partie));
 });
 
-test("reprendre après deux passes rend la main au joueur et oublie les avis effacés", () => {
+test("reprendre après deux passes n'annule que la passe du joueur", () => {
   const partie = m.cree(REGLAGES);
   joue(partie, 40, 41, 42, -1, -1);
   assert.ok(m.deuxPasses(partie));
-  partie.ana = { 0: {}, 2: {} };
   m.reprend(partie);
-  assert.deepEqual([partie.coups, m.position(partie).trait, Object.keys(partie.ana)], [[40, 41], 1, ["0"]]);
+  assert.deepEqual([partie.coups, m.position(partie).trait], [[40, 41, 42, -1], 1]);
+});
+
+test("reprendre quand l'IA a passé en dernier rend la main au joueur", () => {
+  const partie = m.cree(REGLAGES);
+  joue(partie, 40, 41, -1, -1);
+  m.reprend(partie);
+  assert.deepEqual([partie.coups, m.position(partie).trait], [[40, 41], 1]);
 });
 
 test("le superko interdit de recréer une position déjà vue", () => {

@@ -110,11 +110,11 @@ function revient(partie, k) {
 
 export const annuleDernier = (partie) => revient(partie, partie.coups.length - 1);
 
-// Après deux passes, le joueur préfère continuer.
+// Après deux passes, le joueur préfère continuer : seule sa passe est annulée.
 export function reprend(partie) {
   partie.etat = "jeu";
   partie.morts = null;
-  revient(partie, partie.coups.length - 2);
+  annuleDernier(partie);
 }
 
 /* ---------- fin de partie ---------- */

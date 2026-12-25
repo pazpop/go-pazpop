@@ -1,6 +1,6 @@
 /* Le déroulement d'une partie : le tour du joueur, celui de l'IA, les conseils.
    comptage.js, revue.js et reglages.js ramènent ici : ces quatre fichiers s'importent donc entre eux. */
-import { actions, dit, entete } from "../panneau.js";
+import { $, actions, dit, entete } from "../panneau.js";
 import { NIVEAUX, REGLAGES_DEPART, annuleDernier, avance, cree, deuxPasses } from "./modele.js";
 import { abandonne, interdits, peutAnnuler, plateau, position } from "./modele.js";
 import { nombre, pourcent, t } from "../i18n.js";
@@ -54,6 +54,7 @@ export function vuePartie() {
   ecran.marques = {};
   if (partie.etat === "morts") return marqueLesMorts();
   if (partie.etat === "fini") return revoit();
+  if (deuxPasses(partie)) return compteLesPoints(); // le comptage avait été interrompu
   if (position(partie).trait !== partie.coul) {
     dit(t("iaReflechit"), "pense");
     tourIA(vue);
@@ -198,6 +199,7 @@ async function tourIA(vue, avis = null) {
   iaReflechit = false;
   if (coup >= 0) clac(position(partie).prises[trait] > prises[trait]);
   gardePartie();
+  $("lecture").textContent = t("iaJoue", nomPoint(coup, partie.n));
   if (deuxPasses(partie)) return compteLesPoints();
   const guide = commente(coup, avis);
   tourJoueur(vue, guide);
@@ -206,12 +208,12 @@ async function tourIA(vue, avis = null) {
 // Renvoie faux si le message est pressé et doit rester affiché.
 function commente(coup, avis) {
   const { partie } = ecran;
-  if (avis) {
-    const pierre = position(partie).pierres[avis.coup];
-    ecran.marques = { [avis.coup]: pierre ? { anneau: true } : { l: "!", c: ROUGE } };
-  }
-  const menacees = pierresEnAtari();
+  const menacees = nouvellesEnAtari();
   if (coup >= 0 && (avis || menacees)) {
+    if (avis) {
+      const pierre = position(partie).pierres[avis.coup];
+      ecran.marques = { [avis.coup]: pierre ? { anneau: true } : { l: "!", c: ROUGE } };
+    }
     dit(avis?.texte ?? t("atari", menacees), "oups");
     return false;
   }
@@ -220,10 +222,15 @@ function commente(coup, avis) {
   return true;
 }
 
-function pierresEnAtari() {
+// Les pierres du joueur mises en atari pendant ce tour. Les autres sont déjà signalées : le répéter lasserait.
+function nouvellesEnAtari() {
   const { partie } = ecran;
-  const b = plateau(partie);
-  return position(partie).pierres.filter((c, i) => c === partie.coul && b.enAtari(b.point(i))).length;
+  const enAtari = (affichee) => {
+    const b = plateau(partie, affichee);
+    return affichee.pierres.map((c, i) => c === partie.coul && b.enAtari(b.point(i)));
+  };
+  const avant = enAtari(partie.positions.at(-3) ?? partie.positions[0]);
+  return enAtari(position(partie)).filter((menacee, i) => menacee && !avant[i]).length;
 }
 
 /* ---------- les boutons ---------- */

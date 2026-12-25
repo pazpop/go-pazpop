@@ -35,7 +35,7 @@ export function marqueLesMorts() {
 function affiche(marques = {}) {
   const { partie } = ecran;
   const zones = score(partie).qui.map((couleur) => [0, 1, -1][couleur]);
-  montrePartie({ morts: partie.morts, zones, marques, clic: corrige });
+  montrePartie({ morts: partie.morts, zones, marques, clic: corrige, confirme: false });
   panneauCamps();
   actions([
     [t("validerScore"), valide, { fort: true }],
@@ -46,6 +46,7 @@ function affiche(marques = {}) {
 
 function corrige(i) {
   if (!position(ecran.partie).pierres[i]) return;
+  nouvelleVue(); // une explication en cours de calcul ne vaudrait plus
   basculeMorte(ecran.partie, i);
   gardePartie();
   marqueLesMorts();
