@@ -24,7 +24,15 @@ La progression reste dans le navigateur, séparément pour chaque appareil et ch
 
 1. `python3 outils/archive_itch.py` construit `dist/deux-yeux-itch.zip`, avec les fichiers suivis par Git.
 2. Créer un projet de type « HTML », envoyer l'archive, cocher « This file will be played in the browser ».
-3. Cadre conseillé : 1200 × 820, avec le bouton plein écran et l'option « Mobile friendly ».
+3. Recopier les réglages et les textes de `docs/descriptions-itch-youtube.html`, et les images de `press/`.
+
+Le kit de presse (`press/index.html`) n'entre pas dans l'archive. Après un changement visible du jeu, refaire ses images
+et sa vidéo :
+
+```bash
+docker build -t essai-presse outils/presse
+docker run --rm --init --shm-size 512m -v "$PWD/web:/web:ro" -v "$PWD/press:/press" essai-presse
+```
 
 ## Structure
 
@@ -36,7 +44,8 @@ La progression reste dans le navigateur, séparément pour chaque appareil et ch
 | `web/js/*.js` | Écrans des leçons, des problèmes et des règles, plateau, panneau, son, sauvegarde |
 | `web/js/i18n.js`, `web/js/textes/` | Langue du jeu et textes de l'interface |
 | `web/css/` | Apparence |
-| `outils/` | Archive itch.io, générateur de problèmes |
+| `outils/` | Archive itch.io, générateur de problèmes, images du kit de presse |
+| `press/` | Kit de presse et images de la page itch.io |
 | `tests/` | Règles, partie, IA, révision ; chaque leçon et chaque problème est revérifié par le solveur ; aucun texte sans traduction |
 
 ## Langues
