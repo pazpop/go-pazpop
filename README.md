@@ -2,6 +2,8 @@
 
 *Two Eyes: learn the game of Go from scratch, in your browser, in English or French.*
 
+▶ **Jouer / Play: https://pazpop.itch.io/two-eyes**
+
 Jeu web en français et en anglais : 14 leçons interactives avec une première mini-partie dès la quatrième, 142
 problèmes avec révision espacée, tournés quand ils reviennent, où chaque erreur se déroule jusqu'au bout, et des
 parties contre une IA (9 × 9, 13 × 13, 19 × 19, six niveaux) avec conseils, fin de partie guidée, revue des erreurs,
