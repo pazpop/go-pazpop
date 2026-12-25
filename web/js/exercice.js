@@ -22,6 +22,7 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
   const vieMort = mode === "vit" || mode === "tue" ? new VieMort(zoneDe(Plateau.depuis(n, pierres), visee)) : null;
   let b;
   let dernier;
+  let tour; // le début du tour, { b, dernier } : un indice repart de là, même après une erreur
   let bloque;
   let sansFaute = true;
   let essai = 0; // un essai recommencé annule les réponses en attente du précédent
@@ -32,17 +33,22 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
   }
 
   function commence() {
-    essai++;
-    b = Plateau.depuis(n, pierres);
-    dernier = -1;
-    bloque = false;
+    tour = { b: Plateau.depuis(n, pierres), dernier: -1 };
+    reprendsLeTour();
     dit(consigne);
+  }
+
+  function reprendsLeTour() {
+    essai++;
+    b = tour.b.clone();
+    dernier = tour.dernier;
+    bloque = false;
     affiche();
     actions([[t("indice"), indice]]);
   }
 
   function indice() {
-    commence();
+    reprendsLeTour();
     sansFaute = false;
     rate();
     const p = solution();
@@ -161,17 +167,16 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
 
   // La chaîne blanche est perdue, mais fuit vers le point qui lui donne le plus de libertés.
   async function resiste() {
+    const fuite = meilleureFuite(b, b.libertes(visee), BLANC);
+    const apres = b.clone();
+    if (fuite) apres.joue(fuite, BLANC);
+    // Dès maintenant : un indice demandé pendant l'attente porte déjà sur le coup suivant.
+    tour = { b: apres, dernier: fuite ? b.indice(fuite) : dernier };
     const actuel = memeEssai();
     await attends(450);
     if (!actuel()) return;
-    const fuite = meilleureFuite(b, b.libertes(visee), BLANC);
-    if (fuite) {
-      b.joue(fuite, BLANC);
-      dernier = b.indice(fuite);
-      clac();
-    }
-    bloque = false;
-    affiche();
+    if (fuite) clac();
+    reprendsLeTour();
     dit(t("blancResiste"), "content");
   }
 
