@@ -10,23 +10,14 @@ const SORTIE = new URL("../web/js/donnees/problemes.js", import.meta.url);
 semeHasard(Number(process.argv[2]) || 7);
 const { prises, sauvetages } = genereCaptures();
 const { vit, tue } = genereVieMort();
+// Leurs noms et consignes : web/js/textes/exercices.js.
 const series = [
-  { id: "prend1", nom: "Capturer : une chaîne en atari", but: "Capture la chaîne marquée.", l: prises[0] },
-  {
-    id: "prend2",
-    nom: "Capturer : la poursuite",
-    but: "Capture la chaîne marquée, même si elle fuit.",
-    l: prises[1],
-  },
-  {
-    id: "prend3",
-    nom: "Capturer : filets et sacrifices",
-    but: "Capture la chaîne marquée. L'atari direct ne suffit pas toujours.",
-    l: prises[2],
-  },
-  { id: "sauve", nom: "Sauver ses pierres", but: "Sauve ta chaîne marquée.", l: sauvetages },
-  { id: "vit", nom: "Vivre : faire deux yeux", but: "Fais vivre ton groupe marqué.", l: vit },
-  { id: "tue", nom: "Tuer : empêcher deux yeux", but: "Tue le groupe blanc marqué.", l: tue },
+  { id: "prend1", l: prises[0] },
+  { id: "prend2", l: prises[1] },
+  { id: "prend3", l: prises[2] },
+  { id: "sauve", l: sauvetages },
+  { id: "vit", l: vit },
+  { id: "tue", l: tue },
 ];
 writeFileSync(SORTIE, fichier(series));
 for (const { id, l } of series) console.log(id, l.length);
@@ -42,9 +33,9 @@ function semeHasard(etat) {
 }
 
 function fichier(series) {
-  const blocs = series.map(({ id, nom, but, l }) => {
+  const blocs = series.map(({ id, l }) => {
     const problemes = l.map((x) => JSON.stringify(x)).join(",\n");
-    return `{id:${JSON.stringify(id)},nom:${JSON.stringify(nom)},but:${JSON.stringify(but)},l:[\n${problemes}\n]}`;
+    return `{id:${JSON.stringify(id)},l:[\n${problemes}\n]}`;
   });
   return `/* Généré par outils/genere-problemes.js ; chaque solution est unique et prouvée par le solveur.
    t type, n taille, p pierres (X noir, O blanc), c chaîne visée, s solution, th thème */

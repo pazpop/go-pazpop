@@ -8,6 +8,7 @@ import { actions, dit } from "./panneau.js";
 import { clac } from "./son.js";
 import { montre } from "./goban.js";
 import { pourquoiPas } from "./coordonnees.js";
+import { t } from "./i18n.js";
 
 /* cible : indice d'une pierre de la chaîne visée ; prof : profondeur de lecture (voir moteur/capture.js)
    reussi(premier) : appelé à la réussite, `premier` si c'est sans erreur ni indice ; rate() : à chaque erreur */
@@ -33,7 +34,7 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
     bloque = false;
     dit(consigne);
     affiche();
-    actions([["Un indice", indice]]);
+    actions([[t("indice"), indice]]);
   }
 
   function indice() {
@@ -43,7 +44,7 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
     const p = solution();
     if (p <= 0) return;
     affiche({ [b.indice(p)]: {} });
-    dit("Regarde le point rouge. Avant de jouer, essaie d'imaginer la réponse blanche.", "pense");
+    dit(t("regardeIndice"), "pense");
   }
 
   function solution() {
@@ -89,20 +90,19 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
   function juge() {
     if (mode === "sauve") {
       const reponse = b.cases[visee] ? new Capture().attaque(b, visee, prof) : -1;
-      return { reponse, message: "Blanc capture quand même. Regarde sa réponse." };
+      return { reponse, message: t("blancCapture") };
     }
     if (mode === "vit") {
-      return { reponse: vieMort.tue(b, visee), message: "Blanc joue ici et ton groupe n'a plus deux yeux." };
+      return { reponse: vieMort.tue(b, visee), message: t("plusDeuxYeux") };
     }
     if (!b.cases[visee]) return { reponse: 0 };
     if (mode === "prend") {
       const reponse = new Capture().defend(b, visee, prof - (b.enAtari(visee) ? 0 : 1));
-      const message =
-        reponse > 0 ? "Pas encore : Blanc s'échappe comme ceci." : "Trop lent : la chaîne garde trop de libertés.";
+      const message = reponse > 0 ? t("blancSechappe") : t("tropLent");
       return { reponse, message };
     }
     const reponse = vieMort.vit(b, visee);
-    return { reponse, message: reponse > 0 ? "Blanc joue ici et fait deux yeux." : "Blanc a déjà deux yeux assurés." };
+    return { reponse, message: reponse > 0 ? t("blancFaitDeuxYeux") : t("blancADeuxYeux") };
   }
 
   async function echec(reponse, message) {
@@ -119,8 +119,8 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
       affiche();
     }
     actions([
-      ["Réessayer", commence, { fort: true }],
-      ["Un indice", indice],
+      [t("reessayer"), commence, { fort: true }],
+      [t("indice"), indice],
     ]);
   }
 
@@ -148,7 +148,7 @@ export function exercice({ n, pierres, cible, mode, prof = 2, consigne, reussi, 
     }
     bloque = false;
     affiche();
-    dit("Oui, continue. Blanc résiste.", "content");
+    dit(t("blancResiste"), "content");
   }
 
   commence();

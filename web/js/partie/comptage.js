@@ -4,12 +4,13 @@ import { basculeMorte, devineMorts, position, reprend, score, termine } from "./
 import { ecran, gardePartie, montrePartie, panneauCamps, question } from "./affichage.js";
 import { estActuelle, nouvelleVue } from "../vue.js";
 import { calcule } from "../calcul.js";
+import { t } from "../i18n.js";
 import { revoit } from "./revue.js";
 import { vuePartie } from "./tour.js";
 
 export async function compteLesPoints() {
   const vue = nouvelleVue();
-  dit("On compte…", "pense");
+  dit(t("onCompte"), "pense");
   montrePartie();
   actions([]);
   const { own } = await calcule("cherche", { ...question(1500, 4000), dernier: -1 });
@@ -21,12 +22,12 @@ export async function compteLesPoints() {
 }
 
 export function marqueLesMorts() {
-  entete("Fin de partie");
-  dit("J'ai pâli les pierres que je crois mortes. Touche une chaîne pour me corriger, puis valide.");
+  entete(t("finDePartie"));
+  dit(t("marqueMorts"));
   affiche();
   actions([
-    ["Valider le score", valide, { fort: true }],
-    ["Reprendre la partie", reprendre],
+    [t("validerScore"), valide, { fort: true }],
+    [t("reprendrePartie"), reprendre],
   ]);
 }
 

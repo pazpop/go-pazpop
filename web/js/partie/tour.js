@@ -2,7 +2,8 @@
    comptage.js, revue.js et reglages.js ramènent ici : ces quatre fichiers s'importent donc entre eux. */
 import { actions, dit, entete } from "../panneau.js";
 import { NIVEAUX, REGLAGES_DEPART, annuleDernier, avance, cree, deuxPasses } from "./modele.js";
-import { interdits, peutAnnuler, plateau, position, virgule } from "./modele.js";
+import { abandonne, interdits, peutAnnuler, plateau, position } from "./modele.js";
+import { nombre, pourcent, t } from "../i18n.js";
 import { attends, estActuelle, nouvelleVue, vueActuelle } from "../vue.js";
 import { ecran, gardePartie, montrePartie, panneauCamps, question } from "./affichage.js";
 import { nomPoint, pourquoiPas } from "../coordonnees.js";
@@ -48,28 +49,24 @@ export function vuePartie() {
   if (partie.etat === "morts") return marqueLesMorts();
   if (partie.etat === "fini") return revoit();
   if (position(partie).trait !== partie.coul) {
-    dit("L'IA réfléchit…", "pense");
+    dit(t("iaReflechit"), "pense");
     tourIA(vue);
     return;
   }
-  dit(
-    partie.coups.length
-      ? "On reprend la partie. À toi de jouer."
-      : "À toi ! Commence près d'un coin. Si tu bloques, demande-moi un conseil.",
-  );
+  dit(t(partie.coups.length ? "onReprend" : "premierConseil"));
   tourJoueur(vue);
 }
 
 function affiche() {
   const { partie } = ecran;
   montrePartie({ marques: ecran.marques, zones: ecran.zones, clic: joueCoup });
-  entete("Partie contre l'IA", `${partie.n} × ${partie.n}, niveau ${partie.niv + 1}, komi ${virgule(partie.komi)}`);
+  entete(t("partieContreIA"), t("reglagesPartie", { n: partie.n, niveau: partie.niv + 1, komi: nombre(partie.komi) }));
   actions([
-    ["Conseil", conseille, { fort: true, off: iaReflechit }],
-    ["Annuler", annule, { off: !peutAnnuler(partie) }],
-    ["Passer", () => joueCoup(-1), { off: iaReflechit }],
-    ["Qui domine ?", basculeZones, { on: montreZones }],
-    ["Abandonner", abandonne, { off: !partie.coups.length }],
+    [t("conseil"), conseille, { fort: true, off: iaReflechit }],
+    [t("annuler"), annule, { off: !peutAnnuler(partie) }],
+    [t("boutonPasser"), () => joueCoup(-1), { off: iaReflechit }],
+    [t("quiDomine"), basculeZones, { on: montreZones }],
+    [t("abandonner"), demandeAbandon, { off: !partie.coups.length }],
   ]);
   panneauCamps();
 }
@@ -106,10 +103,7 @@ async function joueCoup(i) {
   iaReflechit = true;
   affiche();
   const apres = plateau(partie);
-  dit(
-    i >= 0 && apres.enAtari(apres.point(i)) ? "Attention, cette chaîne est en atari." : "Je regarde ton coup…",
-    "pense",
-  );
+  dit(i >= 0 && apres.enAtari(apres.point(i)) ? t("tonAtari") : t("jeRegarde"), "pense");
 
   let avis = null;
   if (prepare && i >= 0) {
@@ -127,9 +121,7 @@ function refuse(i) {
   const p = b.point(i);
   if (b.cases[p]) return "";
   if (!b.legal(p, position(ecran.partie).trait)) return pourquoiPas(b, p);
-  return interdits(ecran.partie).includes(i)
-    ? "Ce coup recréerait une position déjà vue. Joue d'abord ailleurs."
-    : null;
+  return interdits(ecran.partie).includes(i) ? t("superko") : null;
 }
 
 // Compare les chances de gagner avant et après le coup. Renvoie { coup, texte } si une erreur mérite d'être dite.
@@ -146,9 +138,7 @@ async function juge({ coup: k, recherche }, i, avant) {
   const raison = explique(partie.n, avant.pierres, avant.ko, prefere, partie.coul);
   return {
     coup: prefere,
-    texte:
-      `Ce coup te coûte environ ${Math.round(perte * 100)} % de chances de gagner. ` +
-      `J'aimais mieux ${nomPoint(prefere, partie.n)} : ${raison} Tu peux annuler et l'essayer.`,
+    texte: t("coupCouteux", { perte: pourcent(perte), coup: nomPoint(prefere, partie.n), raison }),
   };
 }
 
@@ -183,15 +173,12 @@ function commente(coup, avis) {
     const pierre = position(partie).pierres[avis.coup];
     ecran.marques = { [avis.coup]: pierre ? { anneau: true } : { l: "!", c: ROUGE } };
   }
-  if (coup < 0) return dit("L'IA passe : elle pense que tout est réglé. Si tu es d'accord, passe aussi et on compte.");
+  if (coup < 0) return dit(t("iaPasse"));
   if (avis) return dit(avis.texte, "oups");
   const menacees = pierresEnAtari();
-  if (menacees) {
-    const sujet = menacees > 1 ? `${menacees} de tes pierres n'ont` : "Une de tes pierres n'a";
-    return dit(`Atari ! ${sujet} plus qu'une liberté.`, "oups");
-  }
+  if (menacees) return dit(t("atari", menacees), "oups");
   const bon = partie.coups.length > 4 && partie.ana[partie.coups.length - 2]?.d < 0.03;
-  dit(bon ? "Bon coup. À toi." : "À toi de jouer.");
+  dit(t(bon ? "bonCoup" : "aToi"));
 }
 
 function pierresEnAtari() {
@@ -207,20 +194,17 @@ async function conseille() {
   const { partie } = ecran;
   const { pierres, ko, trait } = position(partie);
   const numero = partie.coups.length;
-  dit("Laisse-moi lire un peu…", "pense");
+  dit(t("jeLis"), "pense");
   const r = await calcule("cherche", question(partie.n === 19 ? 6000 : 12000, 5000));
   if (!estActuelle(vue) || numero !== partie.coups.length) return;
   const [premier] = r.coups;
-  if (premier.p < 0) return dit("Je passerais : il ne reste rien d'utile à jouer.");
+  if (premier.p < 0) return dit(t("jePasserais"));
   // Les coups presque aussi étudiés que le premier sont aussi de bons choix.
   const choix = r.coups.filter((c) => c.p >= 0 && (c === premier || c.n > premier.n * 0.25)).slice(0, 3);
   ecran.marques = Object.fromEntries(choix.map((c, i) => [c.p, { l: "ABC"[i] }]));
-  dit(
-    `Je jouerais A (${nomPoint(premier.p, partie.n)}) : ${explique(partie.n, pierres, ko, premier.p, trait)}` +
-      (choix.length > 1 ? " Les autres lettres sont aussi de bons choix." : "") +
-      `\nTes chances de gagner : environ ${Math.round(r.gain * 100)} %.`,
-    "content",
-  );
+  const coup = nomPoint(premier.p, partie.n);
+  const raison = explique(partie.n, pierres, ko, premier.p, trait);
+  dit(t("jeJouerais", { coup, raison, plusieurs: choix.length > 1, chances: pourcent(r.gain) }), "content");
   affiche();
 }
 
@@ -229,7 +213,7 @@ function basculeZones() {
   ecran.zones = null;
   if (montreZones) {
     calculeZones(vueActuelle());
-    dit("Les petits carrés montrent qui contrôlera probablement chaque point.", "pense");
+    dit(t("zones"), "pense");
   }
   affiche();
 }
@@ -248,22 +232,22 @@ function annule() {
   iaReflechit = false;
   ecran.marques = {};
   gardePartie();
-  dit("Coup repris. Essaie autre chose.");
+  dit(t("coupRepris"));
   tourJoueur(vue);
 }
 
-function abandonne() {
+function demandeAbandon() {
   nouvelleVue();
   iaReflechit = false;
-  dit("Tu veux vraiment abandonner cette partie ?");
+  dit(t("vraimentAbandonner"));
   const oui = () => {
-    Object.assign(ecran.partie, { etat: "fini", resultat: "Tu as abandonné" });
+    abandonne(ecran.partie);
     gardePartie();
     revoit();
   };
   montrePartie();
   actions([
-    ["Oui, abandonner", oui, { fort: true }],
-    ["Continuer à jouer", vuePartie],
+    [t("ouiAbandonner"), oui, { fort: true }],
+    [t("continuerPartie"), vuePartie],
   ]);
 }

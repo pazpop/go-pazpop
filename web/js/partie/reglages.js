@@ -3,42 +3,32 @@ import { $, hautDePage } from "../panneau.js";
 import { garde, sauvegarde } from "../sauvegarde.js";
 import { NIVEAUX, REGLAGES_DEPART } from "./modele.js";
 import { nouvellePartie } from "./tour.js";
-
-const TAILLES = [
-  [9, "9 × 9, rapide"],
-  [13, "13 × 13"],
-  [19, "19 × 19, officiel"],
-];
-const COULEURS = [
-  [1, "Noir"],
-  [2, "Blanc"],
-];
-const AVANCES = [
-  [0, "Aucune"],
-  [2, "2"],
-  [3, "3"],
-  [4, "4"],
-];
-const CONSEILS = [
-  [1, "Oui, corrige mes coups"],
-  [0, "Non"],
-];
+import { t } from "../i18n.js";
 
 export function basPartie() {
   const { n, niv, coul, hand } = sauvegarde.partie ?? REGLAGES_DEPART;
-  const niveaux = NIVEAUX.map(({ nom }, i) => [i, nom]);
-  $("bas").innerHTML = `<h2>Nouvelle partie</h2><div class="champs">
-      ${liste("taille", "Plateau", TAILLES, n)}
-      ${liste("niveau", "Niveau de l'IA", niveaux, niv)}
-      ${liste("couleur", "Tu joues", COULEURS, coul)}
-      ${liste("avance", "Pierres d'avance pour toi", AVANCES, hand)}
-      ${liste("conseils", "Mes conseils", CONSEILS, Number(sauvegarde.coach))}
+  const tailles = [9, 13, 19].map((taille) => [taille, t(`taille_${taille}`)]);
+  const niveaux = NIVEAUX.map((_, i) => [i, t(`niveau_${i}`)]);
+  const couleurs = [
+    [1, t("noir")],
+    [2, t("blanc")],
+  ];
+  const avances = [0, 2, 3, 4].map((avance) => [avance, avance || t("aucune")]);
+  const conseils = [
+    [1, t("conseilsOui")],
+    [0, t("conseilsNon")],
+  ];
+  const ogs = '<a href="https://online-go.com" target="_blank" rel="noopener">online-go.com</a>';
+  $("bas").innerHTML = `<h2>${t("nouvellePartie")}</h2><div class="champs">
+      ${liste("taille", t("taille"), tailles, n)}
+      ${liste("niveau", t("niveau"), niveaux, niv)}
+      ${liste("couleur", t("tuJoues"), couleurs, coul)}
+      ${liste("avance", t("avance"), avances, hand)}
+      ${liste("conseils", t("mesConseils"), conseils, Number(sauvegarde.coach))}
     </div>
-    <div class="rang commencer"><button class="b fort" id="commencer">Commencer</button></div>
-    <h2>Pour vraiment progresser</h2>
-    <p class="n">Reste sur 9 × 9 jusqu'à battre régulièrement le niveau 3, passe à 13 × 13, puis à 19 × 19. Monte d'un
-    niveau dès que tu gagnes trois parties de suite. Sur 19 × 19, cette IA reste faible en stratégie : affronte aussi des
-    humains, par exemple sur <a href="https://online-go.com" target="_blank" rel="noopener">online-go.com</a>, gratuit.</p>`;
+    <div class="rang commencer"><button class="b fort" id="commencer">${t("commencer")}</button></div>
+    <h2>${t("progresser")}</h2>
+    <p class="n">${t("progresserTexte").replace("{ogs}", ogs)}</p>`;
 
   // Les pierres d'avance sont noires : réservées au joueur qui a Noir.
   const ajusteAvance = () => {

@@ -1,5 +1,6 @@
 /* Les calculs de l'IA, faits dans un Web Worker pour ne pas figer la page. */
 import { dit } from "./panneau.js";
+import { t } from "./i18n.js";
 
 const travailleur = new Worker(new URL("./moteur/travailleur.js", import.meta.url), { type: "module" });
 const enAttente = new Map();
@@ -9,7 +10,7 @@ travailleur.onmessage = ({ data: { id, reponse } }) => {
   enAttente.get(id)(reponse);
   enAttente.delete(id);
 };
-travailleur.onerror = () => dit("Mon calcul a échoué. Recharge la page : ta partie est gardée.", "oups");
+travailleur.onerror = () => dit(t("calculEchoue"), "oups");
 
 // fonction : "cherche" ou "coupIA", voir moteur/recherche.js et moteur/ia.js.
 export function calcule(fonction, question) {

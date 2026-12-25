@@ -2,11 +2,8 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <title>Deux yeux</title>
-    <meta
-      name="description"
-      content="Apprendre le jeu de Go à partir de zéro : leçons interactives, problèmes et parties contre une IA."
-    />
+    <title>Deux yeux · Two Eyes</title>
+    <meta name="description" content="Apprendre le jeu de Go à partir de zéro. Learn the game of Go from scratch." />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="css/base.css" />
@@ -16,26 +13,23 @@
   </head>
   <body>
     <header>
-      <a class="logo" href="#lecons" aria-label="Deux yeux, accueil"
+      <a class="logo" href="#lecons" data-t-aria="accueil"
         ><svg viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="18" fill="#17120f" />
           <circle cx="13.5" cy="19" r="4.6" fill="#fff" />
           <circle cx="26.5" cy="19" r="4.6" fill="#fff" /></svg
-        >Deux yeux</a
-      >
-      <nav aria-label="Sections">
-        <a href="#lecons">Leçons</a><a href="#problemes">Problèmes</a><a href="#partie">Partie</a>
+        ><span data-t="nomDuJeu"></span
+      ></a>
+      <nav data-t-aria="sections">
+        <a href="#lecons" data-t="menuLecons"></a><a href="#problemes" data-t="menuProblemes"></a
+        ><a href="#partie" data-t="menuPartie"></a>
       </nav>
-      <button id="son" class="plat" aria-pressed="true">Son</button>
+      <button id="langue" class="plat" data-t="autreLangue"></button>
+      <button id="son" class="plat" aria-pressed="true" data-t="son"></button>
     </header>
     <main>
-      <section class="table" aria-label="Plateau">
-        <div
-          id="goban"
-          tabindex="0"
-          role="application"
-          aria-label="Plateau de Go. Flèches pour se déplacer, Entrée pour jouer."
-        ></div>
+      <section class="table" data-t-aria="plateau">
+        <div id="goban" tabindex="0" role="application" data-t-aria="plateauAide"></div>
         <p id="lecture" class="cache" aria-live="polite"></p>
       </section>
       <section class="cote">

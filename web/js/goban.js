@@ -2,6 +2,7 @@
 import { MARGE, PAS, cote, dessin } from "./dessin.js";
 import { nomPoint } from "./coordonnees.js";
 import { $ } from "./panneau.js";
+import { t } from "./i18n.js";
 
 /* Ce qui est affiché :
    n, pierres ; dernier : le dernier coup ; trait : la couleur du fantôme
@@ -68,7 +69,7 @@ function deplaceCurseur(dx, dy) {
   clavier = true;
   if (curseur < 0 || curseur >= n * n) curseur = (n * n) >> 1;
   curseur = borne(((curseur / n) | 0) + dy) * n + borne((curseur % n) + dx);
-  const contenu = ["vide", "noir", "blanc"][affiche.pierres[curseur]];
+  const contenu = t(["pointVide", "pointNoir", "pointBlanc"][affiche.pierres[curseur]]);
   $("lecture").textContent = `${nomPoint(curseur, n)}, ${contenu}`;
   dessine();
 }

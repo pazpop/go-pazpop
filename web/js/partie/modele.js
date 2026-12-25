@@ -4,19 +4,23 @@
    niv : numéro dans NIVEAUX ; coul : couleur du joueur ; hand : pierres d'avance
    coups : indices joués, -1 pour passer ; positions[k] : le plateau avant le coup k
    ana[k] : avis sur le coup k du joueur { g: chances de gagner après, d: chances perdues, m: coup préféré }
-   etat : "jeu", "morts" (on marque les pierres mortes) ou "fini" ; morts[i] : pierre à retirer au compte */
+   etat : "jeu", "morts" (on marque les pierres mortes) ou "fini" ; morts[i] : pierre à retirer au compte
+   resultat : { ecart: points de Noir moins ceux de Blanc et le komi } ou { abandon: true }
+              (un texte, dans les parties gardées avant la version anglaise) */
 import { ETOILES } from "../coordonnees.js";
 import { NOIR, Plateau, adverse } from "../moteur/plateau.js";
 import { compte } from "../moteur/score.js";
+import { t } from "../i18n.js";
 
+// Leur nom : niveau_0 à niveau_5 dans textes/partie.js.
 // sims : plus haut, l'IA réfléchit mieux et plus longtemps. erreur : part de ses coups joués au hasard.
 export const NIVEAUX = [
-  { nom: "1. Tout débutant", sims: 30, erreur: 0.35 },
-  { nom: "2. Débutant", sims: 100, erreur: 0.15 },
-  { nom: "3. Initié", sims: 400, erreur: 0.05 },
-  { nom: "4. Régulier", sims: 1500, erreur: 0 },
-  { nom: "5. Solide", sims: 6000, erreur: 0 },
-  { nom: "6. Costaud", sims: 40000, erreur: 0 },
+  { sims: 30, erreur: 0.35 },
+  { sims: 100, erreur: 0.15 },
+  { sims: 400, erreur: 0.05 },
+  { sims: 1500, erreur: 0 },
+  { sims: 6000, erreur: 0 },
+  { sims: 40000, erreur: 0 },
 ];
 const KOMI = 6.5;
 const KOMI_AVEC_AVANCE = 0.5;
@@ -135,15 +139,15 @@ export function basculeMorte(partie, i) {
 
 export const score = (partie) => compte(partie.n, position(partie).pierres, partie.morts);
 
-export const virgule = (nombre) => String(nombre).replace(".", ",");
-
 export function termine(partie) {
   const { noir, blanc } = score(partie);
-  const ecart = noir - blanc - partie.komi;
-  const gagnant = ecart > 0 ? 1 : 2;
-  const points = Math.abs(ecart);
   partie.etat = "fini";
-  partie.resultat = `${gagnant === partie.coul ? "Tu gagnes" : "L'IA gagne"} de ${virgule(points)} point${points >= 2 ? "s" : ""}`;
+  partie.resultat = { ecart: noir - blanc - partie.komi };
+}
+
+export function abandonne(partie) {
+  partie.etat = "fini";
+  partie.resultat = { abandon: true };
 }
 
 /* ---------- export ---------- */
@@ -151,7 +155,7 @@ export function termine(partie) {
 // Le format SGF, lu par les logiciels de Go.
 export function sgf({ n, komi, coul, hand, coups, positions }) {
   const point = (i) => (i < 0 ? "" : String.fromCharCode(97 + (i % n), 97 + ((i / n) | 0)));
-  const joueur = (couleur) => (couleur === coul ? "Moi" : "IA");
+  const joueur = (couleur) => t(couleur === coul ? "sgfJoueur" : "sgfIA");
   const posees = positions[0].pierres.map((c, i) => (c ? `[${point(i)}]` : "")).join("");
   return (
     `(;GM[1]FF[4]CA[UTF-8]SZ[${n}]KM[${komi}]RU[Chinese]PB[${joueur(1)}]PW[${joueur(2)}]` +

@@ -1,6 +1,7 @@
 /* La partie affichée et ses aides : ce que partagent le jeu, le comptage et la revue. */
 import { garde, sauvegarde } from "../sauvegarde.js";
-import { interdits, position, resume, score, virgule } from "./modele.js";
+import { interdits, position, resume, score } from "./modele.js";
+import { nombre, t } from "../i18n.js";
 import { $ } from "../panneau.js";
 import { montre } from "../goban.js";
 
@@ -33,9 +34,9 @@ export function panneauCamps() {
   const { partie } = ecran;
   const { prises, trait } = position(partie);
   const compte = partie.etat === "morts" ? score(partie) : null;
-  const camp = (couleur, nom, valeur, unite) => `<div class="${!compte && trait === couleur ? "trait" : ""}">
-    <span>${nom} (${couleur === partie.coul ? "Toi" : "IA"})</span><b>${valeur}</b><span>${unite}</span></div>`;
-  const noir = compte ? [compte.noir, "points"] : [prises[1], "prises"];
-  const blanc = compte ? [virgule(compte.blanc + partie.komi), "points, komi compris"] : [prises[2], "prises"];
-  $("infos").innerHTML = `<div class="camps">${camp(1, "Noir", ...noir)}${camp(2, "Blanc", ...blanc)}</div>`;
+  const camp = (couleur, valeur, unite) => `<div class="${!compte && trait === couleur ? "trait" : ""}">
+    <span>${t("camp", { couleur: t(couleur === 1 ? "noir" : "blanc"), joueur: couleur === partie.coul })}</span><b>${valeur}</b><span>${unite}</span></div>`;
+  const noir = compte ? [compte.noir, t("points")] : [prises[1], t("prises")];
+  const blanc = compte ? [nombre(compte.blanc + partie.komi), t("pointsKomi")] : [prises[2], t("prises")];
+  $("infos").innerHTML = `<div class="camps">${camp(1, ...noir)}${camp(2, ...blanc)}</div>`;
 }

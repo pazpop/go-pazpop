@@ -7,6 +7,7 @@ import { garde, sauvegarde } from "./sauvegarde.js";
 import { montre, verrouille } from "./goban.js";
 import { clac } from "./son.js";
 import { exercice } from "./exercice.js";
+import { t, traduit } from "./i18n.js";
 import { pourquoiPas } from "./coordonnees.js";
 
 const VERT = "#1d6b45";
@@ -19,7 +20,10 @@ export function vueLecon(numero = sauvegarde.vue[0], numeroEtape = sauvegarde.vu
   nouvelleVue();
   sauvegarde.vue = [li, ei];
   garde();
-  entete(lecon.nom, `Leçon ${li + 1} sur ${LECONS.length}, étape ${ei + 1} sur ${lecon.e.length}`);
+  entete(
+    traduit(lecon.nom),
+    t("positionLecon", { lecon: li + 1, lecons: LECONS.length, etape: ei + 1, etapes: lecon.e.length }),
+  );
   videInfos();
   basLecons();
 
@@ -40,23 +44,23 @@ export function vueLecon(numero = sauvegarde.vue[0], numeroEtape = sauvegarde.vu
   const bravo = () => {
     if (derniere) finitLecon(li);
     verrouille();
-    dit(etape.ok, "content");
+    dit(traduit(etape.ok), "content");
     actions([suivant, precedent]);
   };
 
   if (etape.k === "solve") {
     const cible = symboles.findIndex((c) => c === "x" || c === "o");
-    exercice({ ...plateau, cible, mode: etape.mode, prof: etape.prof, consigne: etape.t, reussi: bravo });
+    exercice({ ...plateau, cible, mode: etape.mode, prof: etape.prof, consigne: traduit(etape.t), reussi: bravo });
     return;
   }
-  dit(etape.t);
+  dit(traduit(etape.t));
   actions([precedent]);
   if (etape.k === "points") etapePoints(etape, plateau, bravo);
   else if (etape.k === "joue") etapeJoue(etape, plateau, bravo);
   else {
     montre(plateau);
     if (etape.k === "quiz")
-      actions(etape.ch.map((choix, k) => [choix, () => (k === etape.b ? bravo() : malRepondu())]));
+      actions(traduit(etape.ch).map((choix, k) => [choix, () => (k === etape.b ? bravo() : malRepondu())]));
     else {
       actions([suivant, precedent]);
       if (derniere) finitLecon(li);
@@ -64,7 +68,7 @@ export function vueLecon(numero = sauvegarde.vue[0], numeroEtape = sauvegarde.vu
   }
 }
 
-const malRepondu = () => dit("Pas tout à fait. Regarde encore le plateau et essaie l'autre idée.", "oups");
+const malRepondu = () => dit(t("malRepondu"), "oups");
 
 function finitLecon(li) {
   sauvegarde.lecons[li] = 1;
@@ -73,30 +77,27 @@ function finitLecon(li) {
 }
 
 function boutonsEtape(li, ei) {
-  let texte = "Continuer";
+  let texte = t("continuer");
   let suite = () => vueLecon(li, ei + 1);
   if (ei + 1 === LECONS[li].e.length) {
     const reste = li + 1 < LECONS.length;
-    texte = reste ? "Leçon suivante" : "Jouer une partie";
+    texte = reste ? t("leconSuivante") : t("jouerPartie");
     suite = reste ? () => vueLecon(li + 1, 0) : () => (location.hash = "#partie");
   }
   let precedent = null;
-  if (ei > 0) precedent = ["Précédent", () => vueLecon(li, ei - 1)];
-  else if (li > 0) precedent = ["Précédent", () => vueLecon(li - 1, LECONS[li - 1].e.length - 1)];
+  if (ei > 0) precedent = [t("precedent"), () => vueLecon(li, ei - 1)];
+  else if (li > 0) precedent = [t("precedent"), () => vueLecon(li - 1, LECONS[li - 1].e.length - 1)];
   return { suivant: [texte, suite, { fort: true }], precedent };
 }
 
 // Toucher tous les points « a ».
-function etapePoints({ t }, { n, symboles, pierres, marques }, bravo) {
+function etapePoints({ libertes }, { n, symboles, pierres, marques }, bravo) {
   const buts = symboles.filter((c) => c === "a").length;
   const trouves = new Set();
   const affiche = () => montre({ n, pierres, marques, clic });
   function clic(i) {
     if (symboles[i] !== "a") {
-      const conseil = t.includes("libert")
-        ? "Une liberté touche la chaîne en ligne droite."
-        : "Regarde bien ce qui l'entoure.";
-      dit(pierres[i] ? "C'est une pierre. Cherche des croisements vides." : `Pas celui-là. ${conseil}`, "oups");
+      dit(t(pierres[i] ? "cestUnePierre" : libertes ? "pasUneLiberte" : "pasCePoint"), "oups");
       return;
     }
     trouves.add(i);
@@ -104,7 +105,7 @@ function etapePoints({ t }, { n, symboles, pierres, marques }, bravo) {
     clac();
     affiche();
     if (trouves.size === buts) bravo();
-    else dit(`Oui ! Encore ${buts - trouves.size}.`, "content");
+    else dit(t("encore", buts - trouves.size), "content");
   }
   affiche();
 }
@@ -123,12 +124,7 @@ function etapeJoue(etape, { n, symboles, pierres, marques }, bravo) {
     clac(prises > 0);
     montre({ n, pierres: b.pierres(), marques, dernier: i });
     if (etape.libre || (etape.coin ? presDuCoin(i, n) : symboles[i] === "a")) return bravo();
-    dit(
-      etape.coin
-        ? "Plutôt près d'un coin : compte 3 ou 4 lignes depuis chacun des deux bords."
-        : "Pas cette fois. Compte les libertés et réessaie.",
-      "oups",
-    );
+    dit(t(etape.coin ? "plutotUnCoin" : "mauvaisCoup"), "oups");
     const vue = vueActuelle();
     await attends(900);
     if (estActuelle(vue)) affiche();
@@ -145,18 +141,15 @@ function presDuCoin(i, n) {
 
 function basLecons() {
   const finies = Object.keys(sauvegarde.lecons).length;
-  const s = finies > 1 ? "s" : "";
-  const bilan = finies
-    ? `${finies} leçon${s} terminée${s} sur ${LECONS.length}.`
-    : "Tu peux t'arrêter quand tu veux, ta progression est gardée.";
+  const bilan = finies ? t("leconsFinies", { finies, lecons: LECONS.length }) : t("aucuneLecon");
   const parcours = LECONS.map((l, i) => {
     const classe = sauvegarde.lecons[i] ? "fait" : "";
     const actuelle = i === sauvegarde.vue[0] ? 'aria-current="step"' : "";
-    return `<li><button data-lecon="${i}" class="${classe}" ${actuelle}><i>${i + 1}</i>${l.nom}</button></li>`;
+    return `<li><button data-lecon="${i}" class="${classe}" ${actuelle}><i>${i + 1}</i>${traduit(l.nom)}</button></li>`;
   });
-  const mots = LEXIQUE.map(([mot, sens]) => `<div><dt>${mot}</dt><dd>${sens}</dd></div>`);
-  $("bas").innerHTML = `<h2>Ton parcours</h2><p class="n">${bilan}</p><ol class="parcours">${parcours.join("")}</ol>
-    <h2>Les mots du Go</h2><dl>${mots.join("")}</dl>`;
+  const mots = traduit(LEXIQUE).map(([mot, sens]) => `<div><dt>${mot}</dt><dd>${sens}</dd></div>`);
+  $("bas").innerHTML = `<h2>${t("parcours")}</h2><p class="n">${bilan}</p><ol class="parcours">${parcours.join("")}</ol>
+    <h2>${t("lexique")}</h2><dl>${mots.join("")}</dl>`;
   for (const bouton of $("bas").querySelectorAll("[data-lecon]")) {
     bouton.onclick = () => {
       vueLecon(Number(bouton.dataset.lecon), 0);

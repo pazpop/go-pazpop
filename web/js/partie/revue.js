@@ -3,6 +3,7 @@ import { $, actions, dit, entete } from "../panneau.js";
 import { ecran, montrePartie } from "./affichage.js";
 import { explique } from "../moteur/explique.js";
 import { nomPoint } from "../coordonnees.js";
+import { nombre, pourcent, t } from "../i18n.js";
 import { nouvellePartie } from "./tour.js";
 import { nouvelleVue } from "../vue.js";
 import { sgf } from "./modele.js";
@@ -26,16 +27,18 @@ export function revoit() {
     .filter((k) => partie.ana[k].d > PERTE_A_REVOIR && partie.ana[k].m !== coups[k])
     .sort((a, b) => partie.ana[b].d - partie.ana[a].d)
     .slice(0, 3);
-  if (erreurs.length) dit("Revoir ses erreurs, c'est là qu'on progresse le plus. Voici les coups à revoir.");
-  else if (juges.length) dit("Belle partie, je n'ai pas vu de grosse erreur. Essaie le niveau suivant !", "content");
-  else dit("Partie terminée. Active mes conseils pour avoir une revue la prochaine fois.", "content");
+  if (erreurs.length) dit(t("revueErreurs"));
+  else if (juges.length) dit(t("revueSansErreur"), "content");
+  else dit(t("revueSansAvis"), "content");
 
+  // Sur un coup jugé, le plateau montre la position juste avant : on annonce le coup dont on parle.
+  const numeroVu = () => (coupVu < coups.length && partie.ana[coupVu] ? coupVu + 1 : coupVu);
   remplisInfos();
   const deplace = (pas) => va((coupVu ?? coups.length) + pas);
   actions([
-    ["Nouvelle partie", () => nouvellePartie({ n, niv, coul, hand }), { fort: true }],
-    ["Coup précédent", () => deplace(-1)],
-    ["Coup suivant", () => deplace(1)],
+    [t("nouvellePartie"), () => nouvellePartie({ n, niv, coul, hand }), { fort: true }],
+    [t("coupPrecedent"), () => deplace(-1)],
+    [t("coupSuivant"), () => deplace(1)],
   ]);
   affiche();
 
@@ -46,7 +49,7 @@ export function revoit() {
 
   function affiche(marques) {
     const finale = coupVu === null;
-    entete(partie.resultat, finale ? "" : `Coup ${coupVu} sur ${coups.length}`);
+    entete(texteResultat(partie), finale ? "" : t("coupSur", { coup: numeroVu(), total: coups.length }));
     montrePartie(
       { marques: marques ?? {}, morts: finale ? partie.morts : null },
       partie.positions[coupVu ?? coups.length],
@@ -56,14 +59,14 @@ export function revoit() {
 
   function remplisInfos() {
     const boutons = erreurs.map((k) => {
-      const perte = Math.round(partie.ana[k].d * 100);
-      return `<button class="b" data-coup="${k}">Coup ${k + 1}, ${nomPoint(coups[k], n)} : environ ${perte} % perdus</button>`;
+      const perte = pourcent(partie.ana[k].d);
+      return `<button class="b" data-coup="${k}">${t("coupPerdu", { numero: k + 1, coup: nomPoint(coups[k], n), perte })}</button>`;
     });
-    const graphique = `<div><b>Tes chances de gagner</b><svg id="courbe" class="courbe" viewBox="0 0 300 120"
-      preserveAspectRatio="none" role="img" aria-label="Courbe de tes chances de gagner"></svg></div>`;
+    const graphique = `<div><b>${t("chances")}</b><svg id="courbe" class="courbe" viewBox="0 0 300 120"
+      preserveAspectRatio="none" role="img" aria-label="${t("courbe")}"></svg></div>`;
     $("infos").innerHTML = `${juges.length > 1 ? graphique : ""}<div class="erreurs">${boutons.join("")}</div>
-      <details><summary>Exporter la partie (SGF)</summary>
-      <textarea id="sgf" rows="4" readonly aria-label="Partie au format SGF"></textarea></details>`;
+      <details><summary>${t("exporter")}</summary>
+      <textarea id="sgf" rows="4" readonly aria-label="${t("exporterAide")}"></textarea></details>`;
     $("sgf").value = sgf(partie);
     $("sgf").onfocus = () => $("sgf").select();
     for (const bouton of $("infos").querySelectorAll("[data-coup]")) {
@@ -82,6 +85,13 @@ export function revoit() {
   }
 }
 
+function texteResultat({ resultat, coul }) {
+  if (typeof resultat === "string") return resultat; // partie gardée avant la version anglaise
+  if (resultat.abandon) return t("abandon");
+  const points = Math.abs(resultat.ecart);
+  return t("resultat", { gagne: resultat.ecart > 0 === (coul === 1), points: nombre(points), pluriel: points >= 2 });
+}
+
 // Dit ce que vaut le coup affiché, et renvoie les marques à poser sur le plateau.
 function commente() {
   const { partie } = ecran;
@@ -92,11 +102,11 @@ function commente() {
   const marques = {};
   if (joue >= 0) marques[joue] = { l: "?", c: ROUGE };
   if (avis.m >= 0) marques[avis.m] = { l: "A", c: VERT };
-  if (avis.m === joue) dit(`Tu as joué ${nomPoint(joue, n)}, mon premier choix.`, "content");
+  if (avis.m === joue) dit(t("premierChoix", nomPoint(joue, n)), "content");
   else {
     const { pierres, ko } = positions[coupVu];
     const raison = explique(n, pierres, ko, avis.m, coul);
-    dit(`Tu as joué ${nomPoint(joue, n)}. Je proposais A (${nomPoint(avis.m, n)}) : ${raison}`, "pense");
+    dit(t("jeProposais", { joue: nomPoint(joue, n), coup: nomPoint(avis.m, n), raison }), "pense");
   }
   return marques;
 }

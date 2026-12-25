@@ -1,0 +1,195 @@
+/* Textes de la partie contre l'IA : réglages, conseils, comptage, revue. */
+const pierres = (n) => (n > 1 ? `${n} pierres` : "une pierre");
+const stones = (n) => (n > 1 ? `${n} stones` : "one stone");
+
+export const PARTIE = {
+  /* ---------- réglages ---------- */
+  nouvellePartie: { fr: "Nouvelle partie", en: "New game" },
+  taille: { fr: "Plateau", en: "Board" },
+  taille_9: { fr: "9 × 9, rapide", en: "9 × 9, quick" },
+  taille_13: { fr: "13 × 13", en: "13 × 13" },
+  taille_19: { fr: "19 × 19, officiel", en: "19 × 19, full size" },
+  niveau: { fr: "Niveau de l'IA", en: "AI level" },
+  niveau_0: { fr: "1. Tout débutant", en: "1. Complete beginner" },
+  niveau_1: { fr: "2. Débutant", en: "2. Beginner" },
+  niveau_2: { fr: "3. Initié", en: "3. Novice" },
+  niveau_3: { fr: "4. Régulier", en: "4. Regular" },
+  niveau_4: { fr: "5. Solide", en: "5. Solid" },
+  niveau_5: { fr: "6. Costaud", en: "6. Tough" },
+  tuJoues: { fr: "Tu joues", en: "You play" },
+  noir: { fr: "Noir", en: "Black" },
+  blanc: { fr: "Blanc", en: "White" },
+  avance: { fr: "Pierres d'avance pour toi", en: "Your handicap stones" },
+  aucune: { fr: "Aucune", en: "None" },
+  mesConseils: { fr: "Mes conseils", en: "My advice" },
+  conseilsOui: { fr: "Oui, corrige mes coups", en: "Yes, correct my moves" },
+  conseilsNon: { fr: "Non", en: "No" },
+  commencer: { fr: "Commencer", en: "Start" },
+  progresser: { fr: "Pour vraiment progresser", en: "How to really improve" },
+  // {ogs} est remplacé par le lien.
+  progresserTexte: {
+    fr: `Reste sur 9 × 9 jusqu'à battre régulièrement le niveau 3, passe à 13 × 13, puis à 19 × 19. Monte d'un niveau dès
+      que tu gagnes trois parties de suite. Sur 19 × 19, cette IA reste faible en stratégie : affronte aussi des humains,
+      par exemple sur {ogs}, gratuit.`,
+    en: `Stay on 9 × 9 until you regularly beat level 3, then move to 13 × 13, and later to 19 × 19. Go up a level as soon
+      as you win three games in a row. On 19 × 19 this AI is weak at strategy: play humans too, for example on {ogs},
+      which is free.`,
+  },
+
+  /* ---------- pendant la partie ---------- */
+  partieContreIA: { fr: "Partie contre l'IA", en: "Game against the AI" },
+  reglagesPartie: {
+    fr: ({ n, niveau, komi }) => `${n} × ${n}, niveau ${niveau}, komi ${komi}`,
+    en: ({ n, niveau, komi }) => `${n} × ${n}, level ${niveau}, komi ${komi}`,
+  },
+  conseil: { fr: "Conseil", en: "Advice" },
+  annuler: { fr: "Annuler", en: "Undo" },
+  boutonPasser: { fr: "Passer", en: "Pass" },
+  quiDomine: { fr: "Qui domine ?", en: "Who controls what?" },
+  abandonner: { fr: "Abandonner", en: "Resign" },
+  camp: {
+    fr: ({ couleur, joueur }) => `${couleur} (${joueur ? "Toi" : "IA"})`,
+    en: ({ couleur, joueur }) => `${couleur} (${joueur ? "You" : "AI"})`,
+  },
+  prises: { fr: "prises", en: "captured" },
+  points: { fr: "points", en: "points" },
+  pointsKomi: { fr: "points, komi compris", en: "points, komi included" },
+  iaReflechit: { fr: "L'IA réfléchit…", en: "The AI is thinking…" },
+  onReprend: { fr: "On reprend la partie. À toi de jouer.", en: "Back to the game. Your move." },
+  premierConseil: {
+    fr: "À toi ! Commence près d'un coin. Si tu bloques, demande-moi un conseil.",
+    en: "Your move! Start near a corner. If you get stuck, ask me for advice.",
+  },
+  tonAtari: { fr: "Attention, cette chaîne est en atari.", en: "Careful, this chain is in atari." },
+  jeRegarde: { fr: "Je regarde ton coup…", en: "Let me look at your move…" },
+  superko: {
+    fr: "Ce coup recréerait une position déjà vue. Joue d'abord ailleurs.",
+    en: "This move would repeat an earlier position. Play somewhere else first.",
+  },
+  coupCouteux: {
+    fr: ({ perte, coup, raison }) =>
+      `Ce coup te coûte environ ${perte} de chances de gagner. J'aimais mieux ${coup} : ${raison} Tu peux annuler et l'essayer.`,
+    en: ({ perte, coup, raison }) =>
+      `This move lowers your winning chances by about ${perte}. I preferred ${coup}: ${raison} You can undo and try it.`,
+  },
+  iaPasse: {
+    fr: "L'IA passe : elle pense que tout est réglé. Si tu es d'accord, passe aussi et on compte.",
+    en: "The AI passes: it thinks everything is settled. If you agree, pass too and we will count.",
+  },
+  atari: {
+    fr: (n) => `Atari ! ${n > 1 ? `${n} de tes pierres n'ont` : "Une de tes pierres n'a"} plus qu'une liberté.`,
+    en: (n) => `Atari! ${n > 1 ? `${n} of your stones have` : "One of your stones has"} only one liberty left.`,
+  },
+  bonCoup: { fr: "Bon coup. À toi.", en: "Good move. Your turn." },
+  aToi: { fr: "À toi de jouer.", en: "Your move." },
+  jeLis: { fr: "Laisse-moi lire un peu…", en: "Let me read ahead…" },
+  jePasserais: {
+    fr: "Je passerais : il ne reste rien d'utile à jouer.",
+    en: "I would pass: there is nothing useful left to play.",
+  },
+  jeJouerais: {
+    fr: ({ coup, raison, plusieurs, chances }) =>
+      `Je jouerais A (${coup}) : ${raison}${plusieurs ? " Les autres lettres sont aussi de bons choix." : ""}
+Tes chances de gagner : environ ${chances}.`,
+    en: ({ coup, raison, plusieurs, chances }) =>
+      `I would play A (${coup}): ${raison}${plusieurs ? " The other letters are good choices too." : ""}
+Your winning chances: about ${chances}.`,
+  },
+  zones: {
+    fr: "Les petits carrés montrent qui contrôlera probablement chaque point.",
+    en: "The small squares show who will probably control each point.",
+  },
+  coupRepris: { fr: "Coup repris. Essaie autre chose.", en: "Move undone. Try something else." },
+  vraimentAbandonner: {
+    fr: "Tu veux vraiment abandonner cette partie ?",
+    en: "Do you really want to resign this game?",
+  },
+  ouiAbandonner: { fr: "Oui, abandonner", en: "Yes, resign" },
+  continuerPartie: { fr: "Continuer à jouer", en: "Keep playing" },
+
+  /* ---------- pourquoi ce coup (après « Je jouerais A : ») ---------- */
+  raisonPasser: { fr: "il ne reste rien d'utile à jouer.", en: "there is nothing useful left to play." },
+  raisonCapture: { fr: (n) => `il capture ${pierres(n)}.`, en: (n) => `it captures ${stones(n)}.` },
+  raisonSauve: { fr: (n) => `il sauve ${pierres(n)} en atari.`, en: (n) => `it saves ${stones(n)} in atari.` },
+  raisonRelie: {
+    fr: (n) => `il relie tes groupes : une chaîne de ${n} pierres est plus difficile à attaquer.`,
+    en: (n) => `it connects your groups: a chain of ${n} stones is harder to attack.`,
+  },
+  raisonAtari: { fr: (n) => `il met ${pierres(n)} en atari.`, en: (n) => `it puts ${stones(n)} in atari.` },
+  raisonSepare: { fr: "il sépare deux groupes adverses.", en: "it separates two of your opponent's groups." },
+  raisonZoneLibreBord: {
+    fr: "il prend une zone encore libre, à bonne hauteur du bord.",
+    en: "it takes an open area, at a good height from the edge.",
+  },
+  raisonZoneLibre: { fr: "il occupe une grande zone encore libre.", en: "it takes a large open area." },
+  raisonContact: {
+    fr: "il renforce ta position au contact et réduit les libertés adverses.",
+    en: "it strengthens your position in close combat and reduces your opponent's liberties.",
+  },
+  raisonGene: {
+    fr: "il gêne le développement adverse au contact.",
+    en: "it gets in the way of your opponent's development.",
+  },
+  raisonProlonge: {
+    fr: "il prolonge ton groupe et lui donne des libertés.",
+    en: "it extends your group and gives it liberties.",
+  },
+  raisonFrontiere: {
+    fr: "il protège la frontière de ton territoire.",
+    en: "it protects the border of your territory.",
+  },
+  raisonInfluence: { fr: "il agrandit ta zone d'influence.", en: "it expands your area of influence." },
+
+  /* ---------- comptage ---------- */
+  onCompte: { fr: "On compte…", en: "Counting…" },
+  finDePartie: { fr: "Fin de partie", en: "End of the game" },
+  marqueMorts: {
+    fr: "J'ai pâli les pierres que je crois mortes. Touche une chaîne pour me corriger, puis valide.",
+    en: "I faded the stones I believe are dead. Tap a chain to correct me, then confirm.",
+  },
+  validerScore: { fr: "Valider le score", en: "Confirm the score" },
+  reprendrePartie: { fr: "Reprendre la partie", en: "Resume the game" },
+  abandon: { fr: "Tu as abandonné", en: "You resigned" },
+  resultat: {
+    fr: ({ gagne, points, pluriel }) => `${gagne ? "Tu gagnes" : "L'IA gagne"} de ${points} point${pluriel ? "s" : ""}`,
+    en: ({ gagne, points }) => `${gagne ? "You win" : "The AI wins"} by ${points} points`,
+  },
+
+  /* ---------- revue ---------- */
+  revueErreurs: {
+    fr: "Revoir ses erreurs, c'est là qu'on progresse le plus. Voici les coups à revoir.",
+    en: "Reviewing your mistakes is how you improve the most. Here are the moves to look at again.",
+  },
+  revueSansErreur: {
+    fr: "Belle partie, je n'ai pas vu de grosse erreur. Essaie le niveau suivant !",
+    en: "Nice game, I saw no big mistake. Try the next level!",
+  },
+  revueSansAvis: {
+    fr: "Partie terminée. Active mes conseils pour avoir une revue la prochaine fois.",
+    en: "Game over. Turn on my advice to get a review next time.",
+  },
+  coupPrecedent: { fr: "Coup précédent", en: "Previous move" },
+  coupSuivant: { fr: "Coup suivant", en: "Next move" },
+  coupSur: {
+    fr: ({ coup, total }) => `Coup ${coup} sur ${total}`,
+    en: ({ coup, total }) => `Move ${coup} of ${total}`,
+  },
+  coupPerdu: {
+    fr: ({ numero, coup, perte }) => `Coup ${numero}, ${coup} : environ ${perte} perdus`,
+    en: ({ numero, coup, perte }) => `Move ${numero}, ${coup}: about ${perte} lost`,
+  },
+  chances: { fr: "Tes chances de gagner", en: "Your winning chances" },
+  courbe: { fr: "Courbe de tes chances de gagner", en: "Chart of your winning chances" },
+  exporter: { fr: "Exporter la partie (SGF)", en: "Export the game (SGF)" },
+  exporterAide: { fr: "Partie au format SGF", en: "Game in SGF format" },
+  sgfJoueur: { fr: "Moi", en: "Me" },
+  sgfIA: { fr: "IA", en: "AI" },
+  premierChoix: {
+    fr: (coup) => `Tu as joué ${coup}, mon premier choix.`,
+    en: (coup) => `You played ${coup}, my first choice.`,
+  },
+  jeProposais: {
+    fr: ({ joue, coup, raison }) => `Tu as joué ${joue}. Je proposais A (${coup}) : ${raison}`,
+    en: ({ joue, coup, raison }) => `You played ${joue}. I suggested A (${coup}): ${raison}`,
+  },
+};

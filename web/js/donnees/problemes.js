@@ -1,7 +1,7 @@
 /* Généré par outils/genere-problemes.js ; chaque solution est unique et prouvée par le solveur.
    t type, n taille, p pierres (X noir, O blanc), c chaîne visée, s solution, th thème */
 export const SERIES = [
-{id:"prend1",nom:"Capturer : une chaîne en atari",but:"Capture la chaîne marquée.",l:[
+{id:"prend1",l:[
 {"t":"prend","n":9,"p":".............XO....XXX...X...OOXXXO..XOXOOXOO.OXXXOOXX....O..O..OO..X............","c":34,"s":35,"th":"capture"},
 {"t":"prend","n":9,"p":"............OX.....O.OXX...OXXOXOOO..OOX.XO..XOX.XX....X.........................","c":37,"s":36,"th":"capture"},
 {"t":"prend","n":9,"p":"................O.......XOX.XX...XX.XOOXOOOO.OOXOOX....X.XX.X....XOO.............","c":37,"s":54,"th":"capture"},
@@ -15,7 +15,7 @@ export const SERIES = [
 {"t":"prend","n":9,"p":"...........OXO.O....OOXO....XOX.XOX...XOX.X...XOO.X....OXX.......................","c":39,"s":49,"th":"capture"},
 {"t":"prend","n":9,"p":".....................X..................OX.......OOX.....XXOX....XOOXO......OX...","c":66,"s":75,"th":"capture"}
 ]},
-{id:"prend2",nom:"Capturer : la poursuite",but:"Capture la chaîne marquée, même si elle fuit.",l:[
+{id:"prend2",l:[
 {"t":"prend","n":9,"p":".....OX....OXXOX...XOXO.O..OXOXXOO...OXX.XO...OX..XO.....XXOX.O...XOOXX....O.O...","c":11,"s":10,"th":"poursuite"},
 {"t":"prend","n":9,"p":".............................O.......O.OXX.....OXOOXX..X.X..O....................","c":49,"s":59,"th":"poursuite"},
 {"t":"prend","n":9,"p":".............X..........O......OX.X...........X..XOX...OO.XO......OOX............","c":50,"s":60,"th":"poursuite"},
@@ -43,7 +43,7 @@ export const SERIES = [
 {"t":"prend","n":9,"p":"....................O.X.......OX.O.....OX.....OXXOOX....XOX.....O.OX.............","c":49,"s":41,"th":"poursuite"},
 {"t":"prend","n":9,"p":"............................XO.X.O....XXOO.....XOXO......OXO.......XO............","c":48,"s":66,"th":"poursuite"}
 ]},
-{id:"prend3",nom:"Capturer : filets et sacrifices",but:"Capture la chaîne marquée. L'atari direct ne suffit pas toujours.",l:[
+{id:"prend3",l:[
 {"t":"prend","n":9,"p":".........OX.......OXX......OXOO......XO......OOXX.........OOX.....XX.............","c":45,"s":55,"th":"filet"},
 {"t":"prend","n":9,"p":"......XO.....OXOO....XOXXX....XO.........O.......................................","c":7,"s":5,"th":"filet"},
 {"t":"prend","n":9,"p":"....X.XO.XX.OXXXOO..XOX.XXOXX.XXO...OOXOOX.X..OO..O.....OOO......XXO.......O.....","c":32,"s":42,"th":"filet"},
@@ -71,7 +71,7 @@ export const SERIES = [
 {"t":"prend","n":9,"p":"...................O........X.......O.XO.O....XXO......XO.......OO.XX.....X......","c":36,"s":27,"th":"filet"},
 {"t":"prend","n":9,"p":"............OX....O..X.....XXX.O....XO..X.OX.XO.O.OXOO.XO..X.XO.XOX..XO..O.O.....","c":31,"s":32,"th":"filet"}
 ]},
-{id:"sauve",nom:"Sauver ses pierres",but:"Sauve ta chaîne marquée.",l:[
+{id:"sauve",l:[
 {"t":"sauve","n":9,"p":".........XO.......XOO......XOXX......OX......XXOO......XO.XXO.....OO.............","c":9,"s":36,"th":"fuite"},
 {"t":"sauve","n":9,"p":".....OX....OXXOX...XOXO.O..OXOXXOO...OXX.XO...OX..XO.....XXOX.O...XOOXX....O.O...","c":19,"s":10,"th":"fuite"},
 {"t":"sauve","n":9,"p":"...............XOO......XXO.X...........OX.X...OXXO.....OOO.......X........O.....","c":48,"s":39,"th":"fuite"},
@@ -99,7 +99,7 @@ export const SERIES = [
 {"t":"sauve","n":9,"p":".........XO.......XOX......O.O......XOXXXXX...OOOOOX...XX.OOO......OXO......O.OX.","c":9,"s":28,"th":"contre-prise"},
 {"t":"sauve","n":9,"p":"..............O..........................XXO...XXXOOX...OOOXO......OX............","c":59,"s":69,"th":"fuite"}
 ]},
-{id:"vit",nom:"Vivre : faire deux yeux",but:"Fais vivre ton groupe marqué.",l:[
+{id:"vit",l:[
 {"t":"vit","n":7,"p":"..XO...OXXO...XXO....OO..........................","c":2,"s":0},
 {"t":"vit","n":7,"p":"OOXO....XXO....XO....XXO....OO...................","c":2,"s":7},
 {"t":"vit","n":7,"p":"..XO...XOXO...XXXO...OOO.........................","c":2,"s":1},
@@ -127,7 +127,7 @@ export const SERIES = [
 {"t":"vit","n":7,"p":".O..XO.X.XXXO.XXXOO..OOO.........................","c":4,"s":2},
 {"t":"vit","n":7,"p":"X.XO....OXO.....XO....XXO...XXO....OO............","c":0,"s":14}
 ]},
-{id:"tue",nom:"Tuer : empêcher deux yeux",but:"Tue le groupe blanc marqué.",l:[
+{id:"tue",l:[
 {"t":"tue","n":7,"p":"XXOX....OOX....OX....OOX....XX...................","c":2,"s":7},
 {"t":"tue","n":7,"p":"..OX...OXOX...OOOX...XXX.........................","c":2,"s":1},
 {"t":"tue","n":7,"p":"OX..OX.OOOOOX.XXXXX..............................","c":0,"s":2},

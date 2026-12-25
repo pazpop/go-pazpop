@@ -46,12 +46,12 @@ test("le superko interdit de recréer une position déjà vue", () => {
   assert.deepEqual(m.interdits(partie), [42]);
 });
 
-test("le résultat tient compte du komi et du camp du joueur", () => {
+test("le résultat tient compte du komi", () => {
   const partie = m.cree(REGLAGES);
   joue(partie, 40);
   partie.morts = Array(81).fill(false);
   m.termine(partie);
-  assert.equal(partie.resultat, "Tu gagnes de 74,5 points");
+  assert.deepEqual([partie.etat, partie.resultat], ["fini", { ecart: 74.5 }]);
 });
 
 test("l'export SGF contient les pierres d'avance, les coups et les passes", () => {

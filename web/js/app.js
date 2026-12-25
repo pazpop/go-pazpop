@@ -1,6 +1,7 @@
-/* Le démarrage et la navigation entre les trois écrans : #lecons, #problemes, #partie. */
+/* Le démarrage, la langue et la navigation entre les trois écrans : #lecons, #problemes, #partie. */
+import { changeLangue, traduitPage } from "./i18n.js";
+import { $, hautDePage } from "./panneau.js";
 import { boutonSon } from "./son.js";
-import { hautDePage } from "./panneau.js";
 import { ouvrePartie } from "./partie/tour.js";
 import { vueLecon } from "./lecons.js";
 import { vueProbleme } from "./problemes.js";
@@ -20,5 +21,11 @@ addEventListener("hashchange", () => {
   navigue();
   hautDePage();
 });
+$("langue").onclick = () => {
+  changeLangue();
+  traduitPage();
+  navigue();
+};
+traduitPage();
 boutonSon();
 navigue();
