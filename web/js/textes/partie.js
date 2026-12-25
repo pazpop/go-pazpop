@@ -99,6 +99,10 @@ Your winning chances: about ${chances}.`,
     fr: "Les petits carrés montrent qui contrôlera probablement chaque point.",
     en: "The small squares show who will probably control each point.",
   },
+  zonesVides: {
+    fr: "Presque rien n'est encore décidé : le plateau est trop ouvert. Regarde à nouveau dans quelques coups.",
+    en: "Almost nothing is decided yet: the board is still too open. Look again in a few moves.",
+  },
   coupRepris: { fr: "Coup repris. Essaie autre chose.", en: "Move undone. Try something else." },
   vraimentAbandonner: {
     fr: "Tu veux vraiment abandonner cette partie ?",

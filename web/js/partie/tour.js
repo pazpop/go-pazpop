@@ -9,6 +9,7 @@ import { ecran, gardePartie, montrePartie, panneauCamps, question } from "./affi
 import { nomPoint, pourquoiPas } from "../coordonnees.js";
 import { calcule } from "../calcul.js";
 import { clac } from "../son.js";
+import { zoneVisible } from "../dessin.js";
 import { compteLesPoints, marqueLesMorts } from "./comptage.js";
 import { explique } from "../moteur/explique.js";
 import { basPartie } from "./reglages.js";
@@ -18,6 +19,7 @@ import { sauvegarde } from "../sauvegarde.js";
 const ROUGE = "#a3221c";
 const SIMS_AVIS = 3000; // pour juger chaque coup du joueur
 const PERTE_A_SIGNALER = 0.15; // chances de gagner perdues
+const ZONES_A_VOIR = 5; // en dessous, « Qui domine ? » semble vide : on le dit
 const TAILLE_MAX_AVIS = 13; // au-delà, les avis seraient trop lents et trop peu sûrs
 
 let iaReflechit = false;
@@ -212,18 +214,21 @@ function basculeZones() {
   montreZones = !montreZones;
   ecran.zones = null;
   if (montreZones) {
-    calculeZones(vueActuelle());
     dit(t("zones"), "pense");
+    calculeZones(vueActuelle(), true);
   }
   affiche();
 }
 
-async function calculeZones(vue) {
+// aLaDemande : le joueur vient de toucher le bouton ; aux tours suivants, Ishi a autre chose à dire.
+async function calculeZones(vue, aLaDemande = false) {
   const depart = position(ecran.partie);
   const { own } = await calcule("cherche", question(1500, 3000));
   if (!montreZones || !estActuelle(vue) || depart !== position(ecran.partie)) return;
   ecran.zones = own;
   affiche();
+  const visibles = depart.pierres.filter((couleur, i) => zoneVisible(own[i], couleur)).length;
+  if (aLaDemande && visibles < ZONES_A_VOIR) dit(t("zonesVides"));
 }
 
 function annule() {

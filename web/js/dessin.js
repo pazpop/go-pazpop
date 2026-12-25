@@ -97,12 +97,13 @@ function pierre(x, y, couleur, morte) {
     <circle cx="${x}" cy="${y}" r="18.4" fill="${remplissage(couleur)}"/></g>`;
 }
 
+export const zoneVisible = (valeur, couleur) => Math.abs(valeur) > 0.35 && (valeur > 0 ? 1 : 2) !== couleur;
+
 // Un petit carré à la couleur du camp qui domine, sauf sur ses propres pierres.
 function zone(x, y, valeur, couleur) {
+  if (!zoneVisible(valeur, couleur)) return "";
   const force = Math.abs(valeur);
-  const camp = valeur > 0 ? 1 : 2;
-  if (force <= 0.35 || camp === couleur) return "";
-  const teinte = camp === 1 ? "#120d0b" : "#fff";
+  const teinte = valeur > 0 ? "#120d0b" : "#fff";
   return `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2" fill="${teinte}" fill-opacity="${Math.min(1, force * 0.9)}"/>`;
 }
 
