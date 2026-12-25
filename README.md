@@ -1,6 +1,8 @@
 # Deux yeux, apprendre le Go
 
-Jeu web en français : 14 leçons interactives, 142 problèmes avec révision espacée, et des parties contre une IA
+*Two Eyes: learn the game of Go from scratch, in your browser, in English or French.*
+
+Jeu web en français et en anglais : 14 leçons interactives, 142 problèmes avec révision espacée, et des parties contre une IA
 (9 × 9, 13 × 13, 19 × 19, six niveaux) avec conseils et revue des erreurs.
 
 Pile : JavaScript sans dépendance, servi par nginx dans Docker. Tout est calculé dans le navigateur.
@@ -29,9 +31,16 @@ La progression reste dans le navigateur, séparément pour chaque appareil et ch
 | `web/js/partie/` | Partie contre l'IA : modèle, tour de jeu, comptage, revue |
 | `web/js/donnees/` | Leçons (écrites à la main) et problèmes (générés) |
 | `web/js/*.js` | Écrans des leçons et des problèmes, plateau, panneau, son, sauvegarde |
+| `web/js/i18n.js`, `web/js/textes/` | Langue du jeu et textes de l'interface |
 | `web/css/` | Apparence |
 | `outils/` | Archive itch.io, générateur de problèmes |
-| `tests/` | Règles, partie, IA, révision ; chaque leçon et chaque problème est revérifié par le solveur |
+| `tests/` | Règles, partie, IA, révision ; chaque leçon et chaque problème est revérifié par le solveur ; aucun texte sans traduction |
+
+## Langues
+
+Le jeu suit la langue du navigateur : le français, ou l'anglais pour toutes les autres. Le bouton de l'en-tête change de
+langue, et ce choix est gardé. Chaque texte est écrit `{ fr, en }` : ceux de l'interface dans `web/js/textes/`, ceux
+d'une leçon à côté de son plateau, dans `web/js/donnees/lecons.js`.
 
 ## Tester
 
@@ -60,6 +69,7 @@ Score chinois (pierres et territoire), komi 6,5 (0,5 avec pierres d'avance), sui
 
 - Publier sur itch.io.
 - Faire essayer le jeu par un vrai débutant.
+- Choisir parmi les idées tirées des jeux similaires : `docs/idees.md`.
 
 ## Licence
 
