@@ -19,12 +19,9 @@ Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur exp
 
 | Idée | Pourquoi | Taille |
 |---|---|---|
-| 1. **Première capture** : une mini-partie contre l'IA, le premier qui capture gagne, juste après la leçon sur l'atari | Le guide de Go Magic commence par ce jeu ; la fédération britannique le conseille aux enfants. Chez nous, on ne joue pas avant la 14e leçon | Moyenne |
-| 2. **« Montre-moi pourquoi »** : après une erreur, dérouler la suite jusqu'à la capture | C'est le reproche fait à BadukPop. Notre solveur connaît déjà la suite | Petite |
-| 3. **Rejouer ses erreurs** : dans la revue, chercher un meilleur coup au lieu de le lire, puis le revoir plus tard | PlayGo.gg, Web KaTrain et d'autres le font. La révision espacée existe déjà ici | Moyenne |
-| 4. **Fin de partie guidée** : dire quand plus aucun coup ne rapporte, et pourquoi une pierre est morte | Savoir quand la partie est finie est une difficulté classique des débutants | Moyenne |
-| 5. **Problèmes tournés** à chaque révision | On retient l'idée, pas l'image (Tsumego Dojo) | Petite |
-| 6. **« Rien n'est encore joué »** quand « Qui domine ? » n'a rien à montrer | Constat de nos essais : l'écran reste souvent vide en début de partie | Très petite |
+| 1. **Rejouer ses erreurs** : dans la revue, chercher un meilleur coup au lieu de le lire, puis le revoir plus tard | PlayGo.gg, Web KaTrain et d'autres le font. La révision espacée existe déjà ici | Moyenne |
+| 2. **Fin de partie guidée** : dire quand plus aucun coup ne rapporte, et pourquoi une pierre est morte | Savoir quand la partie est finie est une difficulté classique des débutants | Moyenne |
+| 3. **Problèmes tournés** à chaque révision | On retient l'idée, pas l'image (Tsumego Dojo) | Petite |
 
 ## Plus tard
 

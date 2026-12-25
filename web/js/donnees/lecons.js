@@ -1,5 +1,6 @@
 /* Les leçons. Chaque leçon a un nom et des étapes `e` :
-   k : info | points (toucher tous les a) | joue (un des a) | solve (vérifié par le solveur) | quiz
+   k : info | points (toucher tous les a) | joue (un des a) | solve (vérifié par le solveur) | quiz |
+       capture (mini-partie : le premier qui capture gagne)
    d : le plateau. X noir, O blanc, x ou o la chaîne marquée, a la bonne réponse, * un repère, . vide
    t : ce que dit Ishi ; ok : ce qu'il dit après la bonne réponse. Chaque texte est écrit { fr, en }
    points : libertes, s'il s'agit de trouver des libertés
@@ -172,6 +173,28 @@ export const LECONS = [
         ok: {
           fr: "Capturer l'attaquant sauve aussi ta pierre. Avant de fuir, regarde toujours si tu peux prendre.",
           en: "Capturing the attacker also saves your stone. Before you run, always check whether you can capture.",
+        },
+      },
+      {
+        k: "capture",
+        d: [
+          ".........",
+          ".........",
+          ".........",
+          "...XO....",
+          "...OX....",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+        ],
+        t: {
+          fr: "À toi de jouer contre moi, pour de vrai ! Une seule règle : le premier qui capture gagne. Tu as les noirs, commence.",
+          en: "Now play against me, for real! There is just one rule: the first to capture wins. You are Black, and you go first.",
+        },
+        ok: {
+          fr: "Première capture, tu as gagné ! Compter les libertés, les tiennes et celles de l'autre : tout le Go commence là.",
+          en: "First capture, you win! Counting liberties, yours and your opponent's: that is where all of Go begins.",
         },
       },
     ],

@@ -2,8 +2,9 @@
 
 *Two Eyes: learn the game of Go from scratch, in your browser, in English or French.*
 
-Jeu web en français et en anglais : 14 leçons interactives, 142 problèmes avec révision espacée, et des parties contre une IA
-(9 × 9, 13 × 13, 19 × 19, six niveaux) avec conseils et revue des erreurs.
+Jeu web en français et en anglais : 14 leçons interactives avec une première mini-partie dès la quatrième, 142 problèmes
+avec révision espacée où chaque erreur se déroule jusqu'au bout, et des parties contre une IA (9 × 9, 13 × 13, 19 × 19,
+six niveaux) avec conseils et revue des erreurs.
 
 Pile : JavaScript sans dépendance, servi par nginx dans Docker. Tout est calculé dans le navigateur.
 
@@ -27,7 +28,7 @@ La progression reste dans le navigateur, séparément pour chaque appareil et ch
 
 | Chemin | Rôle |
 |---|---|
-| `web/js/moteur/` | Règles, IA (Monte-Carlo), solveurs de capture et de vie ou mort |
+| `web/js/moteur/` | Règles, IA (Monte-Carlo), solveurs de capture et de vie ou mort, suite d'une erreur, adversaire de la mini-partie |
 | `web/js/partie/` | Partie contre l'IA : modèle, tour de jeu, comptage, revue |
 | `web/js/donnees/` | Leçons (écrites à la main) et problèmes (générés) |
 | `web/js/*.js` | Écrans des leçons et des problèmes, plateau, panneau, son, sauvegarde |

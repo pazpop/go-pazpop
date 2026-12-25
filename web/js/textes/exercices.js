@@ -42,6 +42,27 @@ export const EXERCICES = {
     en: (n) => `The white chain can still breathe: ${n} liberties, in green. Your move is not enough to capture it.`,
   },
 
+  /* ---------- première capture, à la fin de la leçon sur l'atari ---------- */
+  blancReflechit: { fr: "À Blanc de jouer…", en: "White to play…" },
+  blancEnAtari: {
+    fr: "Cherche bien : une chaîne blanche n'a plus qu'une liberté !",
+    en: "Look closely: a white chain has only one liberty left!",
+  },
+  tuEsEnAtari: {
+    fr: "Attention, atari ! Ta chaîne marquée n'a plus qu'une liberté.",
+    en: "Careful, atari! Your marked chain has only one liberty left.",
+  },
+  aToiDeCapturer: {
+    fr: "À toi. Quelle chaîne blanche a le moins de libertés ?",
+    en: "Your turn. Which white chain has the fewest liberties?",
+  },
+  blancAPris: {
+    fr: (n) =>
+      `Blanc a joué sur ta dernière liberté et pris ${n > 1 ? `${n} pierres, aux points rouges` : "une pierre, au point rouge"}. Avant chaque coup, cherche les chaînes en atari : les tiennes et les siennes.`,
+    en: (n) =>
+      `White played on your last liberty and took ${n > 1 ? `${n} stones, at the red dots` : "one stone, at the red dot"}. Before each move, look for chains in atari: yours and your opponent's.`,
+  },
+
   /* ---------- leçons ---------- */
   positionLecon: {
     fr: ({ lecon, lecons, etape, etapes }) => `Leçon ${lecon} sur ${lecons}, étape ${etape} sur ${etapes}`,

@@ -8,6 +8,7 @@ import { montre, verrouille } from "./goban.js";
 import { clac } from "./son.js";
 import { VERT } from "./dessin.js";
 import { exercice } from "./exercice.js";
+import { premiereCapture } from "./premierecapture.js";
 import { t, traduit } from "./i18n.js";
 import { pourquoiPas } from "./coordonnees.js";
 
@@ -56,7 +57,15 @@ export function vueLecon(numero = sauvegarde.vue[0], numeroEtape = sauvegarde.vu
   actions([precedent]);
   if (etape.k === "points") etapePoints(etape, plateau, bravo);
   else if (etape.k === "joue") etapeJoue(etape, plateau, bravo);
-  else {
+  else if (etape.k === "capture") {
+    // Perdre n'empêche pas d'avancer : la leçon compte comme finie.
+    const perdu = () => {
+      if (derniere) finitLecon(li);
+      const [texte, continuer] = suivant;
+      actions([[t("reessayer"), () => vueLecon(li, ei), { fort: true }], [texte, continuer], precedent]);
+    };
+    premiereCapture({ ...plateau, gagne: bravo, perdu });
+  } else {
     montre(plateau);
     if (etape.k === "quiz")
       actions(traduit(etape.ch).map((choix, k) => [choix, () => (k === etape.b ? bravo() : malRepondu())]));
