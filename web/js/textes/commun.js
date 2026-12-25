@@ -7,9 +7,24 @@ export const COMMUN = {
   menuLecons: { fr: "Leçons", en: "Lessons" },
   menuProblemes: { fr: "Problèmes", en: "Problems" },
   menuPartie: { fr: "Partie", en: "Play" },
+  menuRegles: { fr: "Règles", en: "Rules" },
   son: { fr: "Son", en: "Sound" },
   // Le bouton propose l'autre langue, écrite dans cette langue.
   autreLangue: { fr: "English", en: "Français" },
+
+  reglesTitre: { fr: "Les règles du Go, toutes simples", en: "The rules of Go, made simple" },
+  reglesIntro: {
+    fr: "Deux joueurs, des pierres, et chacun veut le plus grand jardin. Voici tout ce qu'il faut savoir.",
+    en: "Two players, some stones, and everyone wants the biggest garden. Here is all you need to know.",
+  },
+  strategies: { fr: "Les astuces à retenir", en: "Tricks to remember" },
+  strategiesIntro: {
+    fr: "Les règles disent ce qu'on a le droit de faire. Ces astuces aident à gagner. Les numéros montrent l'ordre des coups.",
+    en: "The rules tell you what you are allowed to do. These tricks help you win. The numbers show the order of the moves.",
+  },
+  rejouerSchema: { fr: "Revoir", en: "Replay" },
+  schemaDe: { fr: (nom) => `Schéma : ${nom}`, en: (nom) => `Diagram: ${nom}` },
+  versLecons: { fr: "À toi d'essayer : ouvre les leçons.", en: "Your turn to try: open the lessons." },
 
   plateau: { fr: "Plateau", en: "Board" },
   plateauAide: {

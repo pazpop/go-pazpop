@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { LECONS, LEXIQUE } from "../web/js/donnees/lecons.js";
+import { REGLES, STRATEGIES } from "../web/js/donnees/regles.js";
 import { NIVEAUX } from "../web/js/partie/modele.js";
 import { SERIES } from "../web/js/donnees/problemes.js";
 import { TEXTES } from "../web/js/i18n.js";
@@ -31,6 +32,13 @@ test("chaque texte des leçons existe dans les deux langues", () => {
     for (const { t, ok, ch } of e) for (const texte of [t, ok, ch]) if (texte) verifie(texte.fr, texte);
   }
   verifie("lexique", LEXIQUE);
+});
+
+test("chaque texte des règles existe dans les deux langues", () => {
+  for (const { nom, texte } of [...REGLES, ...STRATEGIES]) {
+    verifie(nom.fr, nom);
+    verifie(nom.fr, texte);
+  }
 });
 
 test("chaque clé demandée existe, chaque clé existante sert", () => {

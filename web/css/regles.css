@@ -1,0 +1,51 @@
+/* La page des règles : elle prend toute la place, sans le grand plateau. */
+main[hidden] {
+  display: none;
+}
+#bas h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 14px;
+}
+.fiches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  background: var(--creux);
+  border-radius: 14px;
+  padding: 18px;
+}
+.fiche h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.fiche p {
+  font-size: 17px;
+}
+.fiche button {
+  margin-top: 14px;
+}
+.schema {
+  aspect-ratio: 1;
+}
+.schema svg {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+@media (max-width: 560px) {
+  .fiche {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .schema {
+    width: min(100%, 280px);
+    margin: auto;
+  }
+}
