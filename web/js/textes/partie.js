@@ -196,4 +196,42 @@ Your winning chances: about ${chances}.`,
     fr: ({ joue, coup, raison }) => `Tu as joué ${joue}. Je proposais A (${coup}) : ${raison}`,
     en: ({ joue, coup, raison }) => `You played ${joue}. I suggested A (${coup}): ${raison}`,
   },
+
+  /* ---------- rejouer ses erreurs ---------- */
+  rejouerErreurs: { fr: "Rejouer mes erreurs", en: "Replay my mistakes" },
+  mesErreurs: { fr: (n) => `Mes erreurs de partie (${n})`, en: (n) => `Mistakes from my games (${n})` },
+  retourRevue: { fr: "Retour à la revue", en: "Back to the review" },
+  retourProblemes: { fr: "Retour aux problèmes", en: "Back to the problems" },
+  erreurSuivante: { fr: "Erreur suivante", en: "Next mistake" },
+  erreurSur: {
+    fr: ({ numero, total }) => `Erreur ${numero} sur ${total}`,
+    en: ({ numero, total }) => `Mistake ${numero} of ${total}`,
+  },
+  trouveMieux: {
+    fr: ({ joue, couleur }) => `Tu es ${couleur}. Tu avais joué ${joue}. Trouve un meilleur coup.`,
+    en: ({ joue, couleur }) => `You are ${couleur}. You played ${joue}. Find a better move.`,
+  },
+  memeCoup: {
+    fr: "C'est le coup que tu avais joué. Cherche ailleurs.",
+    en: "That is the move you played. Look somewhere else.",
+  },
+  memeChoix: {
+    fr: (raison) => `Bien vu, c'est aussi mon choix : ${raison}`,
+    en: (raison) => `Well spotted, that is my choice too: ${raison}`,
+  },
+  marcheAussi: {
+    fr: ({ joue, coup, raison }) => `Bien joué, ${joue} marche aussi. Je pensais à A (${coup}) : ${raison}`,
+    en: ({ joue, coup, raison }) => `Well played, ${joue} works too. I had A in mind (${coup}): ${raison}`,
+  },
+  perdEncore: {
+    fr: ({ perte, punition }) =>
+      `Pas encore : ce coup te laisse environ ${perte} de chances de gagner en moins que le mien.${punition ? ` L'IA répondrait en ${punition}.` : ""}`,
+    en: ({ perte, punition }) =>
+      `Not yet: this move leaves you with winning chances about ${perte} lower than mine.${punition ? ` The AI would answer at ${punition}.` : ""}`,
+  },
+  voirReponse: { fr: "Voir la réponse", en: "Show the answer" },
+  voiciReponse: {
+    fr: ({ coup, raison }) => `Je proposais A (${coup}) : ${raison} Je te reposerai cette position pour vérifier.`,
+    en: ({ coup, raison }) => `I suggested A (${coup}): ${raison} I will show you this position again later, to check.`,
+  },
 };

@@ -1,16 +1,15 @@
 /* La revue d'une partie finie : la courbe des chances de gagner et les coups à revoir. */
 import { $, actions, dit, entete } from "../panneau.js";
+import { ROUGE, VERT } from "../dessin.js";
+import { coupsARevoir, erreursARejouer } from "./erreurs.js";
 import { ecran, montrePartie } from "./affichage.js";
 import { explique } from "../moteur/explique.js";
 import { nomPoint } from "../coordonnees.js";
 import { nombre, pourcent, t } from "../i18n.js";
 import { nouvellePartie } from "./tour.js";
 import { nouvelleVue } from "../vue.js";
+import { rejoue } from "./rejoue.js";
 import { sgf } from "./modele.js";
-
-const PERTE_A_REVOIR = 0.08; // chances de gagner perdues
-const ROUGE = "#a3221c";
-const VERT = "#1d6b45";
 
 // Cadre de la courbe, dans les unités de son viewBox (300 × 120).
 const COURBE = { x: 10, y: 10, largeur: 280, hauteur: 100 };
@@ -23,10 +22,8 @@ export function revoit() {
   const { n, niv, coul, hand, coups } = partie;
   coupVu = null;
   const juges = Object.keys(partie.ana).map(Number);
-  const erreurs = juges
-    .filter((k) => partie.ana[k].d > PERTE_A_REVOIR && partie.ana[k].m !== coups[k])
-    .sort((a, b) => partie.ana[b].d - partie.ana[a].d)
-    .slice(0, 3);
+  const erreurs = coupsARevoir(partie);
+  const jouables = erreursARejouer(partie);
   if (erreurs.length) dit(t("revueErreurs"));
   else if (juges.length) dit(t("revueSansErreur"), "content");
   else dit(t("revueSansAvis"), "content");
@@ -36,7 +33,10 @@ export function revoit() {
   remplisInfos();
   const deplace = (pas) => va((coupVu ?? coups.length) + pas);
   actions([
-    [t("nouvellePartie"), () => nouvellePartie({ n, niv, coul, hand }), { fort: true }],
+    jouables.length
+      ? [t("rejouerErreurs"), () => rejoue(jouables, { texte: t("retourRevue"), action: revoit }), { fort: true }]
+      : null,
+    [t("nouvellePartie"), () => nouvellePartie({ n, niv, coul, hand }), { fort: !jouables.length }],
     [t("coupPrecedent"), () => deplace(-1)],
     [t("coupSuivant"), () => deplace(1)],
   ]);

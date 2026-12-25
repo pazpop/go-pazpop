@@ -6,7 +6,7 @@ export const MARGE = 34;
 export const cote = (n) => (n - 1) * PAS + MARGE * 2;
 
 const ENCRE = "#17120f";
-const ROUGE = "#a3221c";
+export const ROUGE = "#a3221c";
 export const VERT = "#1d6b45";
 const LIGNES = "#3b2410";
 

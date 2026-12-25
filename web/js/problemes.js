@@ -4,6 +4,8 @@ import { $, actions, dit, entete, hautDePage, videInfos } from "./panneau.js";
 import { aujourdhui, nouvelleNote } from "./revision.js";
 import { garde, sauvegarde } from "./sauvegarde.js";
 import { exercice } from "./exercice.js";
+import { aRejouer } from "./partie/erreurs.js";
+import { rejoue } from "./partie/rejoue.js";
 import { t } from "./i18n.js";
 import { verrouille } from "./goban.js";
 
@@ -71,14 +73,22 @@ function suivant() {
 function basProblemes() {
   const reussis = PROBLEMES.filter(estReussi).length;
   const reste = aRevoir().length;
+  const erreurs = aRejouer(sauvegarde.erreurs, aujourdhui());
+  const boutonErreurs = `<button class="b" id="erreurs">${t("mesErreurs", erreurs.length)}</button>`;
   $("bas").innerHTML = `<h2>${t("nombreProblemes", PROBLEMES.length)}</h2>
     <p class="n">${t("bilanProblemes", reussis)}</p>
-    <div class="rang reviser"><button class="b" id="reviser" ${reste ? "" : "disabled"}>${reste ? t("reviser", reste) : t("rienAReviser")}</button></div>
+    <div class="rang reviser"><button class="b" id="reviser" ${reste ? "" : "disabled"}>${reste ? t("reviser", reste) : t("rienAReviser")}</button>${erreurs.length ? boutonErreurs : ""}</div>
     ${SERIES.map(blocSerie).join("")}`;
   for (const bouton of $("bas").querySelectorAll("[data-probleme]")) {
     bouton.onclick = () => ouvre(PROBLEMES[bouton.dataset.probleme], false);
   }
   $("reviser").onclick = () => ouvre(aRevoir()[0], true);
+  if (erreurs.length) {
+    $("erreurs").onclick = () => {
+      rejoue(erreurs, { texte: t("retourProblemes"), action: () => vueProbleme() });
+      hautDePage();
+    };
+  }
 }
 
 function ouvre(probleme, revision) {

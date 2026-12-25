@@ -4,7 +4,7 @@
 
 Jeu web en français et en anglais : 14 leçons interactives avec une première mini-partie dès la quatrième, 142 problèmes
 avec révision espacée où chaque erreur se déroule jusqu'au bout, et des parties contre une IA (9 × 9, 13 × 13, 19 × 19,
-six niveaux) avec conseils et revue des erreurs.
+six niveaux) avec conseils, revue des erreurs, et ces erreurs à rejouer plus tard.
 
 Pile : JavaScript sans dépendance, servi par nginx dans Docker. Tout est calculé dans le navigateur.
 

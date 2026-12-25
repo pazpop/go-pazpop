@@ -19,9 +19,8 @@ Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur exp
 
 | Idée | Pourquoi | Taille |
 |---|---|---|
-| 1. **Rejouer ses erreurs** : dans la revue, chercher un meilleur coup au lieu de le lire, puis le revoir plus tard | PlayGo.gg, Web KaTrain et d'autres le font. La révision espacée existe déjà ici | Moyenne |
-| 2. **Fin de partie guidée** : dire quand plus aucun coup ne rapporte, et pourquoi une pierre est morte | Savoir quand la partie est finie est une difficulté classique des débutants | Moyenne |
-| 3. **Problèmes tournés** à chaque révision | On retient l'idée, pas l'image (Tsumego Dojo) | Petite |
+| 1. **Fin de partie guidée** : dire quand plus aucun coup ne rapporte, et pourquoi une pierre est morte | Savoir quand la partie est finie est une difficulté classique des débutants | Moyenne |
+| 2. **Problèmes tournés** à chaque révision | On retient l'idée, pas l'image (Tsumego Dojo) | Petite |
 
 ## Plus tard
 

@@ -9,14 +9,13 @@ import { ecran, gardePartie, montrePartie, panneauCamps, question } from "./affi
 import { nomPoint, pourquoiPas } from "../coordonnees.js";
 import { calcule } from "../calcul.js";
 import { clac } from "../son.js";
-import { zoneVisible } from "../dessin.js";
+import { ROUGE, zoneVisible } from "../dessin.js";
 import { compteLesPoints, marqueLesMorts } from "./comptage.js";
 import { explique } from "../moteur/explique.js";
 import { basPartie } from "./reglages.js";
 import { revoit } from "./revue.js";
 import { sauvegarde } from "../sauvegarde.js";
 
-const ROUGE = "#a3221c";
 const SIMS_AVIS = 3000; // pour juger chaque coup du joueur
 const PERTE_A_SIGNALER = 0.15; // chances de gagner perdues
 const ZONES_A_VOIR = 5; // en dessous, « Qui domine ? » semble vide : on le dit
