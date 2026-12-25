@@ -26,6 +26,8 @@ Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur exp
 - **Exercice « Qui gagne ? »** : une position finie, le joueur désigne le vainqueur. C'est l'étape qui manque entre la
   leçon sur les points et la vraie fin de partie.
 - **Échelles à volonté** : des positions créées sur place et vérifiées par le solveur de capture.
+- **Demander avant d'écraser** : « Commencer » remplace la partie en cours sans prévenir.
+- **Lecteur d'écran** : dire aussi les points marqués, et les problèmes réussis ou ratés (la couleur seule le montre).
 
 ## Plus tard
 

@@ -48,7 +48,7 @@ docker run --rm --init --shm-size 512m -v "$PWD/web:/web:ro" -v "$PWD/press:/pre
 | `web/css/` | Apparence |
 | `outils/` | Archive itch.io, générateur de problèmes, images du kit de presse |
 | `press/` | Kit de presse et images de la page itch.io |
-| `tests/` | Règles, partie, IA, révision ; chaque leçon et chaque problème est revérifié par le solveur ; aucun texte sans traduction |
+| `tests/` | Règles, partie, IA, révision ; chaque exercice des leçons et chaque problème est revérifié par le solveur ; aucun texte sans traduction |
 
 ## Langues
 

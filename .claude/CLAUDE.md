@@ -10,8 +10,8 @@ Type : jeu, web. Statut : POC.
 « Deux yeux » (« Two Eyes ») : apprendre le Go en français ou en anglais, dans le navigateur, sans serveur de calcul.
 JS sans dépendance (`web/`), servi par Docker sur le PC et destiné à itch.io. Structure et commandes : `README.md`.
 
-**Piliers** : un débutant complet apprend sans aide extérieure. Chaque erreur est expliquée, jamais moquée. Tout ce que
-le jeu affirme juste (leçon, solution) est vérifié par le solveur.
+**Piliers** : un débutant complet apprend sans aide extérieure. Chaque erreur est expliquée, jamais moquée. Chaque
+solution d'exercice est vérifiée par le solveur.
 
 - Pas de Node sur le PC : les tests et le générateur tournent dans un conteneur (commandes du `README.md`).
 - `web/js/donnees/problemes.js` est généré : changer `outils/generateur/`, jamais ce fichier à la main.

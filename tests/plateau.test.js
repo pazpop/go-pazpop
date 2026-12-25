@@ -8,7 +8,7 @@ test("une chaîne sans liberté est capturée d'un bloc", () => {
   const b = plateauDe(".XX..", "XOO..", ".XX..", ".....", ".....");
   assert.ok(b.enAtari(b.point(6)));
   assert.equal(b.joue(b.point(8), NOIR), 2);
-  assert.deepEqual([b.cases[b.point(6)], b.cases[b.point(7)], b.prises[NOIR]], [0, 0, 2]);
+  assert.deepEqual([b.cases[b.point(6)], b.cases[b.point(7)]], [0, 0]);
 });
 
 test("le suicide est interdit, sauf s'il capture", () => {

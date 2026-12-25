@@ -530,8 +530,8 @@ export const LECONS = [
           en: "Which line is best for securing territory?",
         },
         ch: {
-          fr: ["La 1re ligne", "La 3e ligne", "La 7e ligne"],
-          en: ["The 1st line", "The 3rd line", "The 7th line"],
+          fr: ["La 1re ligne", "La 3e ligne", "La 5e ligne"],
+          en: ["The 1st line", "The 3rd line", "The 5th line"],
         },
         b: 1,
         ok: {

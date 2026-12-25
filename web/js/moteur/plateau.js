@@ -34,7 +34,6 @@ export class Plateau {
     this.nbVides = 0;
     this.ko = 0;
     this.dernier = 0;
-    this.prises = [0, 0, 0]; // pierres capturées par chaque couleur
     for (let i = 0; i < n * n; i++) this.#ajouteVide(this.point(i));
   }
 
@@ -43,7 +42,6 @@ export class Plateau {
     for (let i = 0; i < n * n; i++) if (pierres[i]) b.joue(b.point(i), pierres[i]);
     b.ko = b.point(ko);
     b.dernier = b.point(dernier);
-    b.prises = [0, 0, 0];
     return b;
   }
 
@@ -70,7 +68,6 @@ export class Plateau {
     this.nbVides = b.nbVides;
     this.ko = b.ko;
     this.dernier = b.dernier;
-    this.prises = b.prises.slice();
     return this;
   }
 
@@ -232,7 +229,6 @@ export class Plateau {
         capturees += this.#capture(q);
       }
     }
-    this.prises[couleur] += capturees;
     const t = this.tete[p];
     if (capturees === 1 && this.nbPierres[t] === 1 && this.nbLib[t] === 1) this.ko = derniereCapture;
     return capturees;
