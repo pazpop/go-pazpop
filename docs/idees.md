@@ -12,14 +12,14 @@ Recherche du 25 décembre 2026. Rien n'est décidé. Une idée faite sort de ce 
 | [Web KaTrain](https://github.com/Sir-Teo/web-katrain) (MIT) | Analyse KataGo dans le navigateur, hors ligne | Outil d'étude, pas d'initiation |
 | [Tsumego Dojo](https://github.com/Tomsyd22/tsumego-dojo) (MIT) | Problèmes tournés ou retournés, course contre la montre | Problèmes seulement, à fournir soi-même |
 | [Go + KataNet](https://pazoff.itch.io/go) (itch.io) | Tutoriel, IA forte, revue des erreurs | Le niveau le plus faible annoncé est déjà de 6 kyu |
-| [Frank GO](https://github.com/akitaonrails/frank_go) (MIT) | Fait par un débutant : score en points, petits exercices répétés (échelle, « qui gagne ? ») | À installer sur l'ordinateur |
+| [Frank GO](https://github.com/akitaonrails/frank_go) (MIT) | Fait par un amateur pour les débutants : score en points, petits exercices répétés (échelle, « qui gagne ? ») | À installer sur l'ordinateur |
 
 Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur expliquée et chaque solution prouvée.
 
 ## À choisir
 
 - **Parler en points, pas en pourcentages** : « ce coup coûte environ 8 points » au lieu de « 15 % de chances ». L'auteur
-  de Frank GO, débutant lui-même, juge que [le pourcentage ne lui dit rien](https://akitaonrails.com/en/2026/07/06/frank-go-playing-go-with-ai/).
+  de Frank GO, joueur amateur, juge que [le pourcentage ne lui dit rien](https://akitaonrails.com/en/2026/07/06/frank-go-playing-go-with-ai/).
   À mesurer d'abord : notre IA estime-t-elle assez bien les points ?
 - **Garde-fou au comptage** : prévenir avant de marquer mort un groupe sûrement vivant.
   [OGS l'a ajouté](https://forums.online-go.com/t/stone-removal-and-scoring-updates/52055) en 2024.
