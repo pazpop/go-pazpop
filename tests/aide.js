@@ -19,7 +19,7 @@ export function bonsCoups(mode, n, pierres, cible, prof = 2) {
   };
   let bons;
   if (mode === "prend" || mode === "sauve") {
-    const solveur = new Capture(true);
+    const solveur = new Capture(); // le réglage du jeu, voir exercice.js
     if (mode === "sauve" && !solveur.attaque(b, t, prof)) throw new Error("aucune menace");
     const juge =
       mode === "prend" ? (p) => solveur.gagneApres(b, t, p, prof) : essaie((m) => !solveur.attaque(m, t, prof));

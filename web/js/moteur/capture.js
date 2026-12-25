@@ -2,9 +2,10 @@
 import { PASSE, VIDE, adverse } from "./plateau.js";
 
 /* `prof` : nombre de coups lents (qui ne donnent pas atari) permis à l'attaquant.
-   `toutesReponses` : le défenseur essaie tout le plateau, et pas seulement les abords (plus sûr, plus lent). */
+   `toutesReponses` : le défenseur essaie tout le plateau. Faux : seulement les abords, plus vite, mais une défense
+   éloignée est manquée. */
 export class Capture {
-  constructor(toutesReponses = false, maxNoeuds = 4e5) {
+  constructor(toutesReponses = true, maxNoeuds = 4e5) {
     this.toutesReponses = toutesReponses;
     this.maxNoeuds = maxNoeuds;
     this.noeuds = 0;
