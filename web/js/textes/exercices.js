@@ -167,7 +167,8 @@ export const EXERCICES = {
     fr: ({ numero, total }) => `Problème ${numero} sur ${total}. Tu as les noirs.`,
     en: ({ numero, total }) => `Problem ${numero} of ${total}. You play Black.`,
   },
-  enRevision: { fr: (reste) => `Révision, encore ${reste}`, en: (reste) => `Review, ${reste} left` },
+  enRevision: { fr: (reste) => `Révision, encore ${reste}.`, en: (reste) => `Review, ${reste} left.` },
+  plateauTourne: { fr: "Déjà vu : j'ai tourné le plateau.", en: "Seen before: I turned the board." },
   nombreProblemes: { fr: (total) => `${total} problèmes`, en: (total) => `${total} problems` },
   bilanProblemes: {
     fr: (reussis) =>

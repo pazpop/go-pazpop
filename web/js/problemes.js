@@ -1,4 +1,5 @@
 /* L'écran des problèmes, avec leur révision espacée (revision.js). */
+import { SENS, tournePlateau, tournePoint } from "./symetrie.js";
 import { SERIES } from "./donnees/problemes.js";
 import { $, actions, dit, entete, hautDePage, videInfos } from "./panneau.js";
 import { aujourdhui, nouvelleNote } from "./revision.js";
@@ -30,9 +31,12 @@ const aRevoir = () => PROBLEMES.filter((x) => note(x)?.j <= aujourdhui());
 
 export function vueProbleme(probleme = courant) {
   courant = probleme ?? PROBLEMES.find((x) => !estReussi(x)) ?? PROBLEMES[0];
-  const { serie, id } = courant;
+  const { serie, id, n } = courant;
+  // Déjà vu : tourné ou retourné au hasard, pour retenir l'idée et pas l'image.
+  const sens = note(courant) ? 1 + Math.floor(Math.random() * (SENS - 1)) : 0;
   const position = t("positionProbleme", { numero: courant.numero, total: serie.l.length });
-  entete(nomSerie(serie), enRevision ? t("enRevision", aRevoir().length) : position);
+  const sousTitre = enRevision ? t("enRevision", aRevoir().length) : position;
+  entete(nomSerie(serie), sens ? `${sousTitre} ${t("plateauTourne")}` : sousTitre);
   videInfos();
 
   let inscrit = false; // seul le premier résultat compte
@@ -44,9 +48,13 @@ export function vueProbleme(probleme = courant) {
     basProblemes();
   };
   exercice({
-    n: courant.n,
-    pierres: [...courant.p].map((c) => ".XO".indexOf(c)),
-    cible: courant.c,
+    n,
+    pierres: tournePlateau(
+      [...courant.p].map((c) => ".XO".indexOf(c)),
+      n,
+      sens,
+    ),
+    cible: tournePoint(courant.c, n, sens),
     mode: courant.t,
     consigne: t(`but_${serie.id}`),
     rate: () => inscris(false),

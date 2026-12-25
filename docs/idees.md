@@ -15,12 +15,6 @@ Recherche du 25 décembre 2026. Rien n'est décidé : une idée retenue part en 
 
 Notre place : le vrai débutant, sans compte ni collecte, avec chaque erreur expliquée et chaque solution prouvée.
 
-## À faire, par ordre conseillé
-
-| Idée | Pourquoi | Taille |
-|---|---|---|
-| 1. **Problèmes tournés** à chaque révision | On retient l'idée, pas l'image (Tsumego Dojo) | Petite |
-
 ## Plus tard
 
 - **IA plus forte et plus humaine** avec un petit réseau KataGo (de 2 à 4 Mo pour les plus légers). Notre IA suffit à un
