@@ -29,7 +29,6 @@
   --creux: light-dark(#f7efec, #2a1d1b);
   --bouton: light-dark(#1b1210, #f6ebe6);
   --surbouton: light-dark(#fff, #1b1210);
-  --oui: light-dark(#1d6b45, #7fd0a4);
   --non: light-dark(#a3221c, #ff9b8f);
 }
 * {
@@ -64,6 +63,10 @@ p {
 :focus-visible {
   outline: 3px solid #ffd98a;
   outline-offset: 2px;
+}
+.cote :focus-visible,
+#bas :focus-visible {
+  outline-color: var(--non);
 }
 .cache {
   position: absolute;

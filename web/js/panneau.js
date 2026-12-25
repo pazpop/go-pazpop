@@ -15,6 +15,7 @@ export function dit(texte, humeur = "") {
 /* boutons : [texte, action, options] ; un élément vide est ignoré.
    options : fort (bouton principal), off (désactivé), on (enfoncé ou non, pour un interrupteur) */
 export function actions(boutons) {
+  const rang = [...$("actions").children].indexOf(document.activeElement);
   $("actions").replaceChildren(
     ...boutons.filter(Boolean).map(([texte, action, { fort, off, on } = {}]) => {
       const bouton = document.createElement("button");
@@ -26,6 +27,8 @@ export function actions(boutons) {
       return bouton;
     }),
   );
+  // Au clavier, le bouton utilisé vient d'être remplacé : on reste au même endroit.
+  if (rang >= 0) ($("actions").children[rang] ?? $("actions").firstChild)?.focus({ preventScroll: true });
 }
 
 export const videInfos = () => $("infos").replaceChildren();

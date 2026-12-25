@@ -15,7 +15,9 @@ let curseur = -1; // point choisi au clavier
 let clavier = false;
 
 export function montre(contenu) {
-  affiche = { marques: {}, fantome: -1, dernier: -1, trait: 1, ...contenu };
+  // Le même plateau, redessiné pendant que le joueur vise : son point visé reste.
+  const fantome = contenu.clic && contenu.pierres === affiche.pierres ? affiche.fantome : -1;
+  affiche = { marques: {}, fantome, dernier: -1, trait: 1, ...contenu };
   dessine();
 }
 
