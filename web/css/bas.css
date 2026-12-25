@@ -17,7 +17,8 @@
 #bas p.n {
   color: var(--doux);
   margin-bottom: 14px;
-  padding-right: max(0px, calc(100% - 68ch));
+  /* Des lignes de 68 caractères au plus. 100 % est la largeur de #bas, qui peut dépasser celle du paragraphe. */
+  padding-right: max(0px, min(100%, 1192px) - 68ch);
 }
 .parcours {
   display: grid;
