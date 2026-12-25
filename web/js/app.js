@@ -1,4 +1,4 @@
-/* Le démarrage, la langue et la navigation entre les écrans : #lecons, #problemes, #partie, #regles. */
+/* Le démarrage, la langue et la navigation entre les écrans : #regles, #lecons, #problemes, #partie. */
 import { changeLangue, traduitPage } from "./i18n.js";
 import { $, hautDePage } from "./panneau.js";
 import { boutonSon } from "./son.js";
