@@ -87,4 +87,4 @@ Score chinois (pierres et territoire), komi 6,5 (0,5 avec pierres d'avance), sui
 
 ## Licence
 
-Code : MIT (`LICENSE`). Police Zen Kaku Gothic New : OFL 1.1 (`web/polices/CREDITS.md`).
+Code : MIT (`LICENSE`). Images et vidéos : pazpop, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Police Zen Kaku Gothic New : OFL 1.1 (`web/polices/CREDITS.md`).
