@@ -81,7 +81,6 @@ Score chinois (pierres et territoire), komi 6,5 (0,5 avec pierres d'avance), sui
 
 ## Feuille de route
 
-- Rendre publique la page itch.io.
 - Faire essayer le jeu par un vrai débutant.
 - Ensuite, les idées de `docs/idees.md`.
 
